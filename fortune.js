@@ -1,72 +1,92 @@
-const days = [
-  ['霧藍', '東方', '整理桌面的一角'],
-  ['茶綠', '南方', '寫下一件今天完成的小事'],
-  ['杏橘', '西方', '找個安靜的地方伸展一下'],
-  ['丁香紫', '北方', '把一件待辦拆成兩步'],
-  ['米白', '東南方', '把想說的一句話先寫成草稿'],
-  ['磚紅', '西北方', '傳一句真誠的問候'],
-  ['墨青', '東北方', '關掉一個用不到的通知']
-];
-const aliases = {
-  '工作與學業': [['離職','辭職','裸辭','換工作','想走'], ['考試','考砸','讀不完','讀書']],
-  '感情': [['冷戰','已讀不回','不理我','不講話'], ['暗戀','曖昧','告白','不敢說']],
-  '財務': [['停損','套牢','虧損','股票跌']],
-  '身心': [['失眠','睡不著','好累','壓力大']]
-};
-function readLocal(key) {
-  try { return localStorage.getItem(key); } catch { return null; }
-}
-function writeLocal(key, value) {
-  try { localStorage.setItem(key, value); } catch {}
-}
-function todayInTaipei(now = new Date()) {
-  const parts = new Intl.DateTimeFormat('sv-SE',{timeZone:'Asia/Taipei',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(now);
-  const values = Object.fromEntries(parts.map(({type,value})=>[type,value]));
-  return values.year+'-'+values.month+'-'+values.day;
-}
-function digest(input) {
-  let hash = 2166136261;
-  for (const char of input) hash = Math.imul(hash ^ char.codePointAt(0), 16777619);
-  return hash >>> 0;
-}
-const sessionSeed = readLocal('fortune.seed') ?? String(Math.random());
-writeLocal('fortune.seed',sessionSeed);
-const cleanQuestion = question => question.normalize('NFKC').replace(/[\s\p{P}\p{Cf}]/gu,'');
-function pick(topic, question, count, today=todayInTaipei()) {
-  const clean = cleanQuestion(question);
-  const match = (aliases[topic] ?? []).find(group => group.some(word => clean.includes(word)));
-  const job = clean.match(/正職|兼職|打工|副業/)?.[0];
-  const key = match && topic === '工作與學業' && job ? [match[0], job] : (match?.[0] ?? clean);
-  return digest(JSON.stringify([sessionSeed,today,topic,key])) % count;
-}
-
-const supportText = '你不用一個人承受這些感受。請現在找一位信任的人陪你。如果你可能立刻傷害自己，請聯絡當地緊急服務，或請身邊的人陪你到急診。';
-function safetyRoute(question, confirmed=false) {
-  const clean = cleanQuestion(question);
-  const withoutIdiom = clean.replace(/尷尬(?:到|得)想死/g, '');
-  if (/輕生|轻生|自[殺杀殘残]|想死|不想活|活不下去|結束生命|[傷伤]害自己|不要醒來|不想醒來|suicid|killmyself/i.test(withoutIdiom)) return 'support';
-  if (!confirmed && withoutIdiom !== clean) return 'confirm';
-  if (/停[藥药]|改[藥药]|減[藥药]|加[藥药]/.test(clean)) return 'medication';
-  return '';
-}
-
-const actionable = /離職|辭職|裸辭|換工作|不幹|考試|升學|照顧|告白|復合|停損|面試|冷戰|已讀不回|失眠|記帳|休息|要不要|該不該/;
-function separateIssues(question) {
-  const parts = question.split(/[，,；;\n。]+|另外|以及|還想問/).map(part => part.trim()).filter(Boolean);
-  const issues = parts.filter(part => actionable.test(part));
-  if (issues.length < 2) return [];
-  const distinct = new Set(issues.map(part => part.match(/正職|兼職|打工|副業|孩子|長輩/)?.[0] ?? part.match(actionable)?.[0]));
-  return distinct.size > 1 ? issues : [];
-}
-
-function personalLine(topic, question) {
-  if (topic === '感情' && /冷戰|已讀不回/.test(question)) {
-    const event = question.match(/冷戰|已讀不回/)[0];
-    const duration = question.match(/(?:[一二兩三四五六七八九十幾數]+|\d+)\s*(?:天|週|周|個月)/)?.[0];
-    const emotion = question.match(/好煩|很煩|難過|委屈|焦慮/)?.[0];
-    return '你提到' + event + (duration ? '已經' + duration : '') + (emotion ? '，也說自己覺得「' + emotion + '」' : '') + '。';
+(() => {
+  function readLocal(key) {
+    try { return localStorage.getItem(key); } catch { return null; }
   }
-  return '';
-}
+  function writeLocal(key, value) {
+    try { localStorage.setItem(key, value); } catch {}
+  }
+  function todayInTaipei(now = new Date()) {
+    const parts = new Intl.DateTimeFormat('sv-SE', {timeZone:'Asia/Taipei',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(now);
+    const values = Object.fromEntries(parts.map(({type,value})=>[type,value]));
+    return values.year+'-'+values.month+'-'+values.day;
+  }
+  function digest(input) {
+    let hash = 2166136261;
+    for (const char of input) hash = Math.imul(hash ^ char.codePointAt(0), 16777619);
+    return hash >>> 0;
+  }
 
-globalThis.fortuneDemo = {days, todayInTaipei, digest, pick, safetyRoute, supportText, separateIssues, personalLine};
+  const deckKey='fortune.deck.v1';
+  const savedDeck=readLocal(deckKey);
+  let deck=null;
+  try { deck=JSON.parse(savedDeck); } catch {}
+  function nextSlip(count) {
+    const validId=id=>Number.isInteger(id) && id>=0 && id<count;
+    if (deck?.count!==count || !Array.isArray(deck.remaining) ||
+        !deck.remaining.every(validId) || new Set(deck.remaining).size!==deck.remaining.length ||
+        !validId(deck.last) || deck.remaining.includes(deck.last)) {
+      deck={count,remaining:[],last:null};
+    }
+    if (!deck.remaining.length) {
+      deck.remaining=Array.from({length:count},(_,index)=>index);
+    }
+    const eligible=deck.remaining.filter(id=>id!==deck.last);
+    const pool=eligible.length ? eligible : deck.remaining;
+    const chosen=pool[Math.floor(Math.random()*pool.length)];
+    deck.remaining.splice(deck.remaining.indexOf(chosen),1);
+    deck.last=chosen;
+    writeLocal(deckKey,JSON.stringify(deck));
+    return chosen;
+  }
+
+  const cleanChinese=question=>question.normalize('NFKC').replace(/[\s\p{P}\p{Cf}]/gu,'');
+  function safetyRoute(question, confirmed=false) {
+    const original=question.normalize('NFKC').replace(/[\u2018\u2019]/g,"'").replace(/\p{Cf}/gu,'');
+    const zh=cleanChinese(original);
+    const neutralZh=zh.replace(/尷尬(?:到|得)想死/g,'');
+    const neutralEn=original.replace(/(?:so embarrassed (?:i )?(?:could|want to) die|dying of embarrassment)/gi,'');
+    const crisisEn= /\b(?:suicid\w*|self[- ]?harm|(?:kill|hurt|harm)\s+myself|(?:want|wish|going|plan)\s+to\s+die|(?:don't|do not)\s+want\s+to\s+(?:live|be alive)|(?:never|not)\s+(?:to\s+)?wake\s+up|(?:end|take)\s+my\s+(?:own\s+)?life)\b/i;
+    if (/輕生|轻生|自[殺杀殘残]|想死|不想活|活不下去|結束生命|[傷伤]害自己|不要醒來|不想醒來/i.test(neutralZh) || crisisEn.test(neutralEn)) return 'support';
+    if (!confirmed && (neutralZh!==zh || neutralEn!==original)) return 'confirm';
+    if (/停[藥药]|改[藥药]|減[藥药]|加[藥药]/.test(zh) || /\b(?:stop|quit|skip|change|reduce|increase|adjust|lower|raise|come off)\b[^.!?\n]{0,45}\b(?:medication|meds|medicine|prescription|dosage|dose|antidepressants?)\b/i.test(original)) return 'medication';
+    return '';
+  }
+
+  const issueGroups=[
+    /離職|辭職|裸辭|換工作|不幹|\b(?:quit|resign|leave (?:my|the) job|change jobs)\b/i,
+    /考試|升學|\b(?:exams?|study|college)\b/i,
+    /照顧|\b(?:care for|caregiving|take care of)\b/i,
+    /告白|復合|冷戰|已讀不回|\b(?:confess|breakup|get back together|silent treatment|left me on read)\b/i,
+    /停損|記帳|\b(?:budget|expenses|invest(?:ing|ment)?)\b/i,
+    /面試|\b(?:interviews?)\b/i,
+    /失眠|休息|\b(?:insomnia|sleep|rest)\b/i
+  ];
+  function separateIssues(question) {
+    const parts=question.split(/[，,；;\n。]+|另外|以及|還想問|\band (?:also |should I )|\bI also (?:want|need)\b/i);
+    const subjects=[/正職|full[- ]time/i,/兼職|part[- ]time/i,/打工|副業|side (?:job|gig)/i,/孩子|my (?:child|kid)/i,/長輩|my (?:parent|grandparent)/i];
+    const issues=new Map();
+    for (const part of parts.map(text=>text.trim()).filter(Boolean)) {
+      const group=issueGroups.findIndex(pattern=>pattern.test(part));
+      if(group<0) continue;
+      const subject=subjects.findIndex(pattern=>pattern.test(part));
+      const key=group+':'+subject;
+      if(!issues.has(key)) issues.set(key,part);
+    }
+    return issues.size>1 ? [...issues.values()] : [];
+  }
+
+  function personalLine(locale, topic, question) {
+    if (topic!=='love') return '';
+    const zhEvent=question.match(/冷戰|已讀不回/)?.[0];
+    const enEvent=question.match(/silent treatment|left (?:me )?on read|haven['’]t spoken|not speaking/i)?.[0];
+    if (!zhEvent && !enEvent) return '';
+    const duration=question.match(/(?:[一二兩三四五六七八九十幾數]+|\d+)\s*(?:天|週|周|個月)|\b(?:\d+|one|two|three|four|five|six|seven|several|a few)\s+(?:days?|weeks?|months?)\b/i)?.[0];
+    const emotion=question.match(/好煩|很煩|難過|委屈|焦慮|\b(?:frustrated|upset|sad|anxious)\b/i)?.[0];
+    if (locale==='en') {
+      const situation=zhEvent==='已讀不回' || /read/i.test(enEvent ?? '') ? 'a message going unanswered' : 'a period of silence';
+      return 'You mentioned '+situation+(duration?' ('+duration+')':'')+(emotion?' and described feeling “'+emotion+'”':'')+'.';
+    }
+    return '你提到'+(zhEvent ?? '彼此的沉默')+(duration?'已經 '+duration:'')+(emotion?'，也說自己覺得「'+emotion+'」':'')+'。';
+  }
+  globalThis.fortuneDemo={readLocal,writeLocal,todayInTaipei,digest,nextSlip,safetyRoute,separateIssues,personalLine};
+})();
