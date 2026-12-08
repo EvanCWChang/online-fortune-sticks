@@ -1,9 +1,145 @@
 <!doctype html>
 <html lang="zh-Hant"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>心誠解籤亭 Xin Qian｜線上抽籤、求籤與解籤</title><meta name="description" content="心誠解籤亭 Xin Qian 是線上求籤工具。自由輸入心事，抽原創籤詩，查看籤意、行動建議與今日開運提示。Online fortune stick drawing and reflection.">
 <style>
-*{box-sizing:border-box}body{margin:0;background:#171d19;color:#efe5d1;font:16px/1.65 system-ui,sans-serif;background:radial-gradient(ellipse at top,#354139,#171d19 70%);min-height:100vh}header,main,footer{max-width:1080px;margin:auto;padding-inline:clamp(20px,5vw,64px)}header{height:84px;display:flex;align-items:center;border-bottom:1px solid #ad95674d;font-family:serif;font-size:25px;letter-spacing:.16em}.seal{display:inline-grid;place-items:center;background:#a54e3d;color:#fff1d4;width:38px;height:38px;border-radius:7px;margin-right:12px;font-size:21px}main{padding-block:56px;display:grid;grid-template-columns:1fr 1.12fr;gap:clamp(28px,6vw,75px);align-items:center}.intro{padding:10px 0}h1,h2,.poem{font-family:"Noto Serif TC","Songti TC","PMingLiU",serif}h1{font-size:clamp(50px,7vw,92px);line-height:1.13;margin:14px 0 20px;letter-spacing:.07em;font-weight:600}h1 span{color:#d5ac6e}.intro p,footer{color:#d0c7b3}.orb{margin-top:32px;width:104px;height:104px;border:1px solid #ad95678a;border-radius:50%;display:grid;place-items:center;color:#dbb983;font:32px serif;outline:1px solid #ad956741;outline-offset:8px;margin-left:9px}.card{background:#f3e9d6;color:#292b22;border-radius:16px;padding:clamp(22px,4vw,38px);box-shadow:0 16px 60px #0005}h2{font-size:30px;margin:0 0 18px}label{display:block;font-weight:650;margin:15px 0 6px}select,textarea,button{font:inherit;width:100%;border-radius:8px}select,textarea{background:#fffbf2;border:1px solid #a89d87;color:#292b22;padding:10px 12px}textarea{resize:vertical;min-height:108px}button{cursor:pointer;padding:11px 12px;background:#823d2f;color:#fff7e7;border:1px solid #823d2f;font-weight:650;margin-top:13px}button.secondary{background:transparent;color:#783628}button:hover{filter:brightness(1.13)}:focus-visible{outline:3px solid #ab6c27;outline-offset:3px}[hidden]{display:none!important}#question-limit{margin:4px 0;color:#544c3e;font-size:14px}#question-error{color:#823d2f;font-weight:650;margin:6px 0;overflow-wrap:anywhere}#choices button{overflow-wrap:anywhere}.poem{white-space:pre-line;border-left:3px solid #a54e3d;background:#e9dcc4;padding:12px 15px;font-size:22px;line-height:1.65}footer{padding-bottom:24px;font-size:14px}#feedback:empty{display:none}@media(max-width:710px){main{grid-template-columns:1fr;padding-block:25px}.orb{display:none}h1 br{display:none}header{height:66px}}
-header{justify-content:space-between;gap:12px}.brand{font-size:clamp(16px,4vw,25px);letter-spacing:.05em}.lang-picker{margin:0;display:flex;gap:8px;align-items:center;font:14px system-ui,sans-serif;letter-spacing:normal}.lang-picker select{width:auto;padding:6px;color:#292b22}.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
-html[lang=en] h1{font-size:clamp(42px,6.5vw,78px);letter-spacing:0}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: radial-gradient(ellipse at top, #354139, #171d19 70%);
+  color: #efe5d1;
+  font: 1rem/1.65 system-ui, sans-serif;
+  min-height: 100vh;
+}
+header, main, footer {
+  width: 100%;
+  max-width: 1200px;
+  margin-inline: auto;
+  padding-inline: clamp(1rem, 4.5vw, 3.5rem);
+}
+header {
+  min-height: 66px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px 12px;
+  padding-block: 10px;
+  border-bottom: 1px solid #ad95674d;
+}
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  white-space: nowrap;
+  font: 600 clamp(1.05rem, 2.25vw, 1.55rem)/1.2 Georgia, serif;
+  letter-spacing: .05em;
+}
+.seal {
+  display: inline-grid;
+  flex: none;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 7px;
+  background: #a54e3d;
+  color: #fff1d4;
+  font-size: 1.25rem;
+}
+.lang-picker { margin: 0; font-weight: 400; }
+.lang-picker select { width: auto; min-height: 44px; padding: 6px 8px; }
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+main {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: start;
+  gap: clamp(20px, 4vw, 48px);
+  padding-block: clamp(22px, 5vw, 60px);
+}
+.intro, .card { min-width: 0; }
+h1, h2, .poem { font-family: "Noto Serif TC", "Songti TC", "PMingLiU", Georgia, serif; }
+h1 {
+  margin: 0 0 12px;
+  color: #d5ac6e;
+  font-size: clamp(1.7rem, 7.8vw, 2.9rem);
+  line-height: 1.15;
+  font-weight: 600;
+  letter-spacing: .02em;
+  text-wrap: balance;
+}
+html[lang=en] h1 { letter-spacing: 0; }
+.intro p { margin: 0; max-width: 45ch; }
+.intro p, footer { color: #d0c7b3; }
+.orb { display: none; }
+.card {
+  padding: clamp(18px, 4vw, 38px);
+  border-radius: 16px;
+  background: #f3e9d6;
+  color: #292b22;
+  box-shadow: 0 16px 60px #0005;
+}
+h2 { margin: 0 0 16px; font-size: clamp(1.4rem, 3.3vw, 1.9rem); line-height: 1.25; overflow-wrap: anywhere; }
+label { display: block; margin: 15px 0 6px; font-weight: 650; }
+select, textarea, button { width: 100%; min-width: 0; border-radius: 8px; font: inherit; }
+select, textarea { padding: 10px 12px; border: 1px solid #a89d87; background: #fffbf2; color: #292b22; }
+textarea { resize: vertical; min-height: 108px; }
+button {
+  min-height: 44px;
+  margin-top: 13px;
+  padding: 11px 12px;
+  border: 1px solid #823d2f;
+  background: #823d2f;
+  color: #fff7e7;
+  cursor: pointer;
+  font-weight: 650;
+  overflow-wrap: anywhere;
+}
+button.secondary { background: transparent; color: #783628; }
+button:hover { filter: brightness(1.13); }
+:focus-visible { outline: 3px solid #ab6c27; outline-offset: 3px; }
+[hidden] { display: none !important; }
+#question-limit { margin: 4px 0; color: #544c3e; font-size: .875rem; }
+#question-error { margin: 6px 0; color: #823d2f; font-weight: 650; overflow-wrap: anywhere; }
+.poem {
+  padding: 12px 15px;
+  border-left: 3px solid #a54e3d;
+  background: #e9dcc4;
+  font-size: clamp(1.1rem, 2.8vw, 1.375rem);
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+}
+#meaning, #step, #daily { overflow-wrap: anywhere; }
+footer { padding-bottom: 24px; font-size: .875rem; }
+#feedback:empty { display: none; }
+@media (min-width: 620px) and (max-width: 899px) {
+  .intro, .card { width: 100%; max-width: 620px; margin-inline: auto; }
+}
+@media (min-width: 900px) {
+  header { min-height: 84px; }
+  main { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); align-items: center; }
+  h1 { font-size: clamp(1.9rem, 4.05vw, 3.1rem); }
+  html[lang=en] h1 { font-size: clamp(2rem, 4.5vw, 3.5rem); }
+  .orb {
+    display: grid;
+    place-items: center;
+    width: 92px;
+    height: 92px;
+    margin: 32px 0 8px 9px;
+    border: 1px solid #ad95678a;
+    border-radius: 50%;
+    outline: 1px solid #ad956741;
+    outline-offset: 8px;
+    color: #dbb983;
+    font: 2rem serif;
+  }
+}
 </style>
 <header>
  <span class="brand"><span class="seal" aria-hidden="true">籤</span><span data-copy="brand">心誠解籤亭</span></span>
