@@ -9,6 +9,7 @@
 <section id="result" hidden aria-labelledby="title"><h2 id="title" tabindex="-1"></h2><div id="poem" class="poem"></div><p id="meaning"></p><div id="choices"></div><p id="step"></p><p id="daily"></p><button id="copy" type="button">複製 AI 解籤提示詞</button><p id="feedback" role="status"></p><button id="reset" class="secondary" type="button">回到心事</button></section></section></main>
 <footer>原創籤詩・站內解籤依主題提供反思。可將提示詞貼到常用的 AI，請它針對你的問題解籤。</footer>
 <script src="fortune.js?v=2"></script><script>
+(() => {
 const cards=[
  ['雨歇','小雨初收遠岫明\n且循石徑聽溪聲','局勢漸漸明朗時，可以先走一小段，沿路看見的新線索會幫你調整方向。'],
  ['舟待潮','渡口晨光照繫舟\n潮來自有一篙柔','等待時可以做一點準備，也可以先定好回頭檢視的日子。'],
@@ -127,4 +128,5 @@ byId('copy').onclick=async()=>{
  try{await navigator.clipboard.writeText(promptText);feedback.textContent='已複製。貼到你常用的 AI 即可解籤。';}
  catch{feedback.replaceChildren();const field=document.createElement('textarea');field.value=promptText;field.readOnly=true;field.setAttribute('aria-label','AI 解籤提示詞');feedback.append('請手動複製下方提示詞。',field);field.select();}
 };
+})();
 </script></html>
