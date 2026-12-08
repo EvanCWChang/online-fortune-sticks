@@ -7,9 +7,9 @@
 ## 設計理念
 
 - **繁體中文／English**：用頁首的語言選單切換。切換時保留心事原文、目前的操作步驟與已抽到的籤。英文籤卡也可展開中文原詩。
-- **每次新抽都換籤**：六首籤詩抽完才重新洗籤，每輪內不重複，兩輪交界也不會連續抽到同一首。
+- **每次新抽都換籤**：18 張雙語籤卡分為安心、行動與換個角度三種方向。同一方向會先抽完未見過的籤，再重新洗籤，兩次連抽不會出現同一張。
 - **從一件心事開始**：選整體方向、感情、工作與學業、人際、財務或身心。辨識到多件事時，可先選其中一件。
-- **解籤方式**：頁面提供籤詩、反思、行動及今日開運提示。可另行複製目前語系的 AI 解籤提示詞，貼到自己選擇的 AI 服務。
+- **解籤方式**：揭籤後可展開一個今天做得到的小行動，或把它留在這個瀏覽器，日後回看。今日開運提示亦可展開。可另行複製目前語系的 AI 解籤提示詞，貼到自己選擇的 AI 服務。
 - **本機處理**：頁面在瀏覽器內處理問題，並在本機保存語言偏好與抽籤進度。碰到可辨識的危機或用藥疑問時，先顯示確認或支持訊息。
 
 ## English overview
@@ -18,7 +18,7 @@
 
 Use the language menu at any stage. Switching languages keeps your current question and slip in place. The English reading includes an option to view the original Chinese poem.
 
-Draws go through all six slips before reshuffling, with no immediate repeat at the start of a new round. The site provides built-in readings and an optional AI prompt you can copy to a service of your choice.
+There are 18 bilingual slips across three directions: calm, momentum, and perspective. You see each slip in your chosen direction before it reshuffles, with no immediate repeats. Reveal one practical action and save it in this browser to revisit later. The site provides built-in readings and an optional AI prompt you can copy to a service of your choice.
 
 ## 本機試玩 · Run locally
 

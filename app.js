@@ -4,6 +4,11 @@
   const form=byId('form'),result=byId('result'),title=byId('title');
   const questionInput=byId('question'),questionError=byId('question-error'),topicSelect=byId('topic');
   const choices=byId('choices'),language=byId('language'),original=byId('original'),feedback=byId('feedback');
+  const moodSelect=byId('mood'),actions=byId('actions'),luck=byId('luck'),resume=byId('resume');
+  const cardsById=new Map(fortuneCards.map(card=>[card.id,card]));
+  const savedKey='fortune.saved-step.v1';
+  let savedId=readLocal(savedKey);
+  let saveStatus='';
   const stored=readLocal('fortune.language');
   let locale=Object.hasOwn(fortuneTranslations,stored) ? stored :
     (navigator.language?.toLowerCase().startsWith('en') ? 'en' : 'zh-Hant');
@@ -12,6 +17,7 @@
   let shownAt=-Infinity;
   const texts=()=>fortuneTranslations[locale];
   const topicLabel=id=>texts().topics[id];
+  const currentCard=()=>cardsById.get(view.slip)[locale];
 
   function validateLength() {
     const excess=[...questionInput.value].length-500;
@@ -23,7 +29,7 @@
   }
 
   function promptText() {
-    const [name,poem]=texts().cards[view.slip];
+    const [name,poem]=currentCard();
     return texts().prompt(topicLabel(view.topic),view.question,name,poem);
   }
 
@@ -52,26 +58,27 @@
     if (!view) return;
     const t=texts();
     const reading=view.type==='reading';
-    for(const id of ['poem','step','daily','copy']) byId(id).hidden=!reading;
+    for(const id of ['poem','reading-label','actions','luck','again','copy']) byId(id).hidden=!reading;
     original.hidden=!reading || locale!=='en';
     choices.replaceChildren();
     if(reading) {
-      const [name,poem,meaning]=t.cards[view.slip];
+      const [name,poem,meaning,action]=currentCard();
       title.textContent=name;
       byId('poem').textContent=poem;
-      byId('original-poem').textContent=fortuneTranslations['zh-Hant'].cards[view.slip][1];
+      byId('original-poem').textContent=cardsById.get(view.slip)['zh-Hant'][1];
       byId('meaning').textContent=[personalLine(locale,view.topic,view.question),meaning].filter(Boolean).join(' ');
-      byId('step').textContent=t.step(topicLabel(view.topic),t.action(view.topic));
+      byId('step').textContent=action;
       byId('daily').textContent=t.daily(t.days[view.day]);
+      byId('save-feedback').textContent=saveStatus ? t[saveStatus] : '';
     } else if(view.type==='choose'){
       title.textContent=t.choose;
       byId('meaning').textContent=t.chooseBody;
-      for(const issue of view.issues) addChoice(issue,()=>draw(view.topic,issue));
+      for(const issue of view.issues) addChoice(issue,()=>draw(view.topic,issue,view.mood));
     } else if(view.type==='confirm'){
       title.textContent=t.confirm;
       byId('meaning').textContent=t.confirmBody;
       addChoice(t.yes,()=>show({type:'support'}));
-      addChoice(t.no,()=>continueQuestion(view.topic,view.question));
+      addChoice(t.no,()=>continueQuestion(view.topic,view.question,view.mood));
     } else {
       title.textContent=t.care;
       byId('meaning').textContent=t[view.type];
@@ -86,6 +93,8 @@
     language.value=locale;
     for(const element of document.querySelectorAll('[data-copy]')) element.textContent=t[element.dataset.copy];
     for(const option of topicSelect.options) option.textContent=topicLabel(option.value);
+    for(const option of moodSelect.options) option.textContent=t.moods[option.value];
+    resume.hidden=!cardsById.has(savedId);
     questionInput.placeholder=t.placeholder;
     original.querySelector('summary').textContent='View the original Chinese poem';
     validateLength();
@@ -95,7 +104,10 @@
   function show(next) {
     view=next;
     copyStatus='';
+    saveStatus='';
     original.open=false;
+    actions.open=Boolean(next.saved);
+    luck.open=false;
     renderResult();
     form.hidden=true;
     result.hidden=false;
@@ -103,26 +115,34 @@
     title.focus();
   }
 
-  function draw(topic, question) {
-    const t=texts();
-    show({type:'reading',topic,question,slip:nextSlip(t.cards.length),day:digest(todayInTaipei())%t.days.length});
+  function openReading(topic, question, mood, slip, saved=false) {
+    show({type:'reading',topic,question,mood,slip,saved,day:digest(todayInTaipei())%texts().days.length});
+    if(!saved && !matchMedia('(prefers-reduced-motion: reduce)').matches){
+      byId('poem').animate(
+        [{opacity:0,transform:'translateY(10px)'},{opacity:1,transform:'translateY(0)'}],
+        {duration:240,easing:'ease-out'}
+      );
+    }
   }
 
-  function continueQuestion(topic, question) {
+  function draw(topic, question, mood) {
+    openReading(topic,question,mood,nextSlip(fortuneCards,mood));
+  }
+  function continueQuestion(topic, question, mood) {
     if(safetyRoute(question,true)==='medication') {
       show({type:'medication'});
       return;
     }
     const issues=separateIssues(question);
-    if(issues.length) show({type:'choose',topic,issues});
-    else draw(topic,question);
+    if(issues.length) show({type:'choose',topic,issues,mood});
+    else draw(topic,question,mood);
   }
 
   questionInput.addEventListener('input',validateLength);
   form.addEventListener('submit',event=>{
     event.preventDefault();
     if(form.hidden) return;
-    const topic=topicSelect.value,question=questionInput.value.trim();
+    const topic=topicSelect.value,question=questionInput.value.trim(),mood=moodSelect.value;
     const route=safetyRoute(question);
     if(route==='support'){
       show({type:'support'});
@@ -132,8 +152,8 @@
       questionInput.focus();
       return;
     }
-    if(route==='confirm') show({type:'confirm',topic,question});
-    else continueQuestion(topic,question);
+    if(route==='confirm') show({type:'confirm',topic,question,mood});
+    else continueQuestion(topic,question,mood);
   });
 
   function ignoreActivationAfterReveal(event) {
@@ -157,6 +177,20 @@
     result.hidden=true;
     form.hidden=false;
     questionInput.focus();
+  };
+  byId('again').onclick=()=>draw(view.topic,view.question,view.mood);
+  byId('save').onclick=()=>{
+    const stored=writeLocal(savedKey,view.slip);
+    saveStatus=stored ? 'saved' : 'saveUnavailable';
+    if(stored){
+      savedId=view.slip;
+      resume.hidden=false;
+    }
+    byId('save-feedback').textContent=texts()[saveStatus];
+  };
+  resume.onclick=()=>{
+    const card=cardsById.get(savedId);
+    if(card) openReading('general','',card.mood,card.id,true);
   };
   byId('copy').onclick=async()=>{
     const source=view;

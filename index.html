@@ -140,6 +140,12 @@ footer { padding-bottom: 24px; font-size: .875rem; }
     font: 2rem serif;
   }
 }
+.reading-label { margin: 18px 0 4px; color: #783628; font-weight: 700; }
+#actions, #luck { margin-top: 12px; padding: 9px 12px; border: 1px solid #a89d87; border-radius: 8px; }
+#actions summary, #luck summary, #original summary { cursor: pointer; font-weight: 650; padding-block: 4px; }
+#actions p, #luck p { margin-block: 8px 0; }
+#again { background: #823d2f; color: #fff7e7; }
+#save-feedback:empty { display: none; }
 </style>
 <header>
  <span class="brand"><span class="seal" aria-hidden="true">籤</span><span data-copy="brand">心誠解籤亭</span></span>
@@ -149,21 +155,27 @@ footer { padding-bottom: 24px; font-size: .875rem; }
 <section class="card">
  <form id="form" novalidate>
   <h2 data-copy="formTitle">寫下你的心事</h2>
+  <label for="mood" data-copy="mood">今天需要什麼？</label>
+  <select id="mood"><option value="any">讓籤給我驚喜</option><option value="calm">想安心一下</option><option value="action">想開始行動</option><option value="perspective">想換個角度</option></select>
   <label for="topic" data-copy="topicLabel">想問哪一方面？</label>
   <select id="topic"><option value="general">整體方向</option><option value="love">感情</option><option value="work">工作與學業</option><option value="people">人際關係</option><option value="finance">財務</option><option value="wellbeing">身心</option></select>
   <label for="question" data-copy="questionLabel">你的問題（選填）</label>
   <textarea id="question" aria-describedby="question-limit question-error" placeholder="例如：我該怎麼面對最近工作上的變動？"></textarea>
   <p id="question-limit" data-copy="limit">最多 500 字</p><p id="question-error" role="alert" hidden></p>
-  <button data-copy="draw">抽一支籤</button>
+  <button data-copy="draw">抽一支籤</button><button id="resume" class="secondary" type="button" data-copy="resume" hidden>查看我留下的下一步</button>
  </form>
  <section id="result" hidden aria-labelledby="title">
   <h2 id="title" tabindex="-1"></h2><div id="poem" class="poem"></div>
   <details id="original" hidden><summary>中文原詩</summary><p id="original-poem" class="poem" lang="zh-Hant"></p></details>
-  <p id="meaning"></p><div id="choices"></div><p id="step"></p><p id="daily"></p>
+  <p id="reading-label" class="reading-label" data-copy="reading">籤意</p>
+  <p id="meaning"></p><div id="choices"></div>
+  <details id="actions"><summary data-copy="next">今天能做的一步</summary><p id="step"></p><button type="button" class="secondary" id="save" data-copy="save">留作我的下一步</button><p id="save-feedback" role="status"></p></details>
+  <details id="luck"><summary data-copy="luck">今日開運三寶</summary><p id="daily"></p></details>
+  <button id="again" type="button" data-copy="again">再抽一支</button>
   <button id="copy" type="button" data-copy="copy">複製 AI 解籤提示詞</button>
   <p id="feedback" role="status"></p><button id="reset" class="secondary" type="button" data-copy="back">回到心事</button>
  </section>
 </section></main>
 <footer data-copy="footer">原創籤詩・可將提示詞貼到常用的 AI，請它針對你的問題解籤。</footer>
-<script src="fortune.js?v=3"></script><script src="translations.js?v=1"></script><script src="app.js?v=1"></script>
+<script src="fortune.js?v=4"></script><script src="translations.js?v=2"></script><script src="cards.js?v=1"></script><script src="app.js?v=2"></script>
 </html>

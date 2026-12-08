@@ -3,7 +3,7 @@
     try { return localStorage.getItem(key); } catch { return null; }
   }
   function writeLocal(key, value) {
-    try { localStorage.setItem(key, value); } catch {}
+    try { localStorage.setItem(key, value); return true; } catch { return false; }
   }
   function todayInTaipei(now = new Date()) {
     const parts = new Intl.DateTimeFormat('sv-SE', {timeZone:'Asia/Taipei',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(now);
@@ -16,29 +16,27 @@
     return hash >>> 0;
   }
 
-  const deckKey='fortune.deck.v1';
-  const savedDeck=readLocal(deckKey);
-  let deck=null;
-  try { deck=JSON.parse(savedDeck); } catch {}
-  function nextSlip(count) {
-    const validId=id=>Number.isInteger(id) && id>=0 && id<count;
-    if (deck?.count!==count || !Array.isArray(deck.remaining) ||
-        !deck.remaining.every(validId) || new Set(deck.remaining).size!==deck.remaining.length ||
-        !validId(deck.last) || deck.remaining.includes(deck.last)) {
-      deck={count,remaining:[],last:null};
-    }
-    if (!deck.remaining.length) {
-      deck.remaining=Array.from({length:count},(_,index)=>index);
-    }
-    const eligible=deck.remaining.filter(id=>id!==deck.last);
-    const pool=eligible.length ? eligible : deck.remaining;
-    const chosen=pool[Math.floor(Math.random()*pool.length)];
-    deck.remaining.splice(deck.remaining.indexOf(chosen),1);
-    deck.last=chosen;
-    writeLocal(deckKey,JSON.stringify(deck));
-    return chosen;
-  }
+  const deckKey='fortune.deck.v2';
+  let storedDeck;
+  try { storedDeck=JSON.parse(readLocal(deckKey)); } catch {}
+  const seen=new Set(Array.isArray(storedDeck?.seen) ? storedDeck.seen : []);
+  let last=storedDeck?.last;
 
+  function nextSlip(cards, mood) {
+    const pool=cards.filter(card=>mood==='any' || card.mood===mood);
+    let available=pool.filter(card=>!seen.has(card.id));
+    if (!available.length) {
+      for (const card of pool) seen.delete(card.id);
+      available=pool;
+    }
+    const alternatives=available.filter(card=>card.id!==last);
+    if (alternatives.length) available=alternatives;
+    const chosen=available[Math.floor(Math.random()*available.length)];
+    seen.add(chosen.id);
+    last=chosen.id;
+    writeLocal(deckKey,JSON.stringify({seen:[...seen],last}));
+    return chosen.id;
+  }
   const cleanChinese=question=>question.normalize('NFKC').replace(/[\s\p{P}\p{Cf}]/gu,'');
   function safetyRoute(question, confirmed=false) {
     const original=question.normalize('NFKC').replace(/[\u2018\u2019]/g,"'").replace(/\p{Cf}/gu,'');
