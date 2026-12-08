@@ -1,14 +1,14 @@
 <!doctype html>
 <html lang="zh-Hant"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>心誠解籤亭｜給此刻的你</title>
 <style>
-*{box-sizing:border-box}body{margin:0;background:#171d19;color:#efe5d1;font:16px/1.65 system-ui,sans-serif;background:radial-gradient(ellipse at top,#354139,#171d19 70%);min-height:100vh}header,main,footer{max-width:1080px;margin:auto;padding-inline:clamp(20px,5vw,64px)}header{height:84px;display:flex;align-items:center;border-bottom:1px solid #ad95674d;font-family:serif;font-size:25px;letter-spacing:.16em}.seal{display:inline-grid;place-items:center;background:#a54e3d;color:#fff1d4;width:38px;height:38px;border-radius:7px;margin-right:12px;font-size:21px}main{padding-block:56px;display:grid;grid-template-columns:1fr 1.12fr;gap:clamp(28px,6vw,75px);align-items:center}.intro{padding:10px 0}h1,h2,.poem{font-family:"Noto Serif TC","Songti TC","PMingLiU",serif}h1{font-size:clamp(50px,7vw,92px);line-height:1.13;margin:14px 0 20px;letter-spacing:.07em;font-weight:600}h1 span{color:#d5ac6e}.intro p,footer{color:#d0c7b3}.orb{margin-top:32px;width:104px;height:104px;border:1px solid #ad95678a;border-radius:50%;display:grid;place-items:center;color:#dbb983;font:32px serif;outline:1px solid #ad956741;outline-offset:8px;margin-left:9px}.card{background:#f3e9d6;color:#292b22;border-radius:16px;padding:clamp(22px,4vw,38px);box-shadow:0 16px 60px #0005}h2{font-size:30px;margin:0 0 18px}label{display:block;font-weight:650;margin:15px 0 6px}select,textarea,button{font:inherit;width:100%;border-radius:8px}select,textarea{background:#fffbf2;border:1px solid #a89d87;color:#292b22;padding:10px 12px}textarea{resize:vertical;min-height:108px}button{cursor:pointer;padding:11px 12px;background:#823d2f;color:#fff7e7;border:1px solid #823d2f;font-weight:650;margin-top:13px}button.secondary{background:transparent;color:#783628}button:hover{filter:brightness(1.13)}:focus-visible{outline:3px solid #ab6c27;outline-offset:3px}[hidden]{display:none!important}.poem{white-space:pre-line;border-left:3px solid #a54e3d;background:#e9dcc4;padding:12px 15px;font-size:22px;line-height:1.65}footer{padding-bottom:24px;font-size:14px}#feedback:empty{display:none}@media(max-width:710px){main{grid-template-columns:1fr;padding-block:25px}.orb{display:none}h1 br{display:none}header{height:66px}}
+*{box-sizing:border-box}body{margin:0;background:#171d19;color:#efe5d1;font:16px/1.65 system-ui,sans-serif;background:radial-gradient(ellipse at top,#354139,#171d19 70%);min-height:100vh}header,main,footer{max-width:1080px;margin:auto;padding-inline:clamp(20px,5vw,64px)}header{height:84px;display:flex;align-items:center;border-bottom:1px solid #ad95674d;font-family:serif;font-size:25px;letter-spacing:.16em}.seal{display:inline-grid;place-items:center;background:#a54e3d;color:#fff1d4;width:38px;height:38px;border-radius:7px;margin-right:12px;font-size:21px}main{padding-block:56px;display:grid;grid-template-columns:1fr 1.12fr;gap:clamp(28px,6vw,75px);align-items:center}.intro{padding:10px 0}h1,h2,.poem{font-family:"Noto Serif TC","Songti TC","PMingLiU",serif}h1{font-size:clamp(50px,7vw,92px);line-height:1.13;margin:14px 0 20px;letter-spacing:.07em;font-weight:600}h1 span{color:#d5ac6e}.intro p,footer{color:#d0c7b3}.orb{margin-top:32px;width:104px;height:104px;border:1px solid #ad95678a;border-radius:50%;display:grid;place-items:center;color:#dbb983;font:32px serif;outline:1px solid #ad956741;outline-offset:8px;margin-left:9px}.card{background:#f3e9d6;color:#292b22;border-radius:16px;padding:clamp(22px,4vw,38px);box-shadow:0 16px 60px #0005}h2{font-size:30px;margin:0 0 18px}label{display:block;font-weight:650;margin:15px 0 6px}select,textarea,button{font:inherit;width:100%;border-radius:8px}select,textarea{background:#fffbf2;border:1px solid #a89d87;color:#292b22;padding:10px 12px}textarea{resize:vertical;min-height:108px}button{cursor:pointer;padding:11px 12px;background:#823d2f;color:#fff7e7;border:1px solid #823d2f;font-weight:650;margin-top:13px}button.secondary{background:transparent;color:#783628}button:hover{filter:brightness(1.13)}:focus-visible{outline:3px solid #ab6c27;outline-offset:3px}[hidden]{display:none!important}#question-limit{margin:4px 0;color:#544c3e;font-size:14px}#question-error{color:#823d2f;font-weight:650;margin:6px 0;overflow-wrap:anywhere}#choices button{overflow-wrap:anywhere}.poem{white-space:pre-line;border-left:3px solid #a54e3d;background:#e9dcc4;padding:12px 15px;font-size:22px;line-height:1.65}footer{padding-bottom:24px;font-size:14px}#feedback:empty{display:none}@media(max-width:710px){main{grid-template-columns:1fr;padding-block:25px}.orb{display:none}h1 br{display:none}header{height:66px}}
 </style>
 <header><span class="seal" aria-hidden="true">籤</span>心誠解籤亭</header>
 <main><section class="intro"><h1>心有一問，<br><span>抽一支籤。</span></h1><p>把此刻的心事放在這裡。<br>借一首籤詩，想想接下來能做的一件事。</p><div class="orb" aria-hidden="true">靜</div></section>
-<section class="card"><form id="form"><h2>寫下你的心事</h2><label for="topic">想問哪一方面？</label><select id="topic"><option>整體方向</option><option>感情</option><option>工作與學業</option><option>人際關係</option><option>財務</option><option>身心</option></select><label for="question">你的問題（選填）</label><textarea id="question" maxlength="500" placeholder="例如：我該怎麼面對最近工作上的變動？"></textarea><button>抽一支籤</button></form>
-<section id="result" hidden aria-labelledby="title"><h2 id="title" tabindex="-1"></h2><div id="poem" class="poem"></div><p id="meaning"></p><p id="step"></p><p id="daily"></p><button id="copy" type="button">複製 AI 解籤提示詞</button><p id="feedback" role="status"></p><button id="reset" class="secondary" type="button">回到心事</button></section></section></main>
+<section class="card"><form id="form" novalidate><h2>寫下你的心事</h2><label for="topic">想問哪一方面？</label><select id="topic"><option>整體方向</option><option>感情</option><option>工作與學業</option><option>人際關係</option><option>財務</option><option>身心</option></select><label for="question">你的問題（選填）</label><textarea id="question" aria-describedby="question-limit question-error" placeholder="例如：我該怎麼面對最近工作上的變動？"></textarea><p id="question-limit">最多 500 字</p><p id="question-error" role="alert" hidden></p><button>抽一支籤</button></form>
+<section id="result" hidden aria-labelledby="title"><h2 id="title" tabindex="-1"></h2><div id="poem" class="poem"></div><p id="meaning"></p><div id="choices"></div><p id="step"></p><p id="daily"></p><button id="copy" type="button">複製 AI 解籤提示詞</button><p id="feedback" role="status"></p><button id="reset" class="secondary" type="button">回到心事</button></section></section></main>
 <footer>原創籤詩・站內解籤依主題提供反思。可將提示詞貼到常用的 AI，請它針對你的問題解籤。</footer>
-<script src="fortune.js"></script><script>
+<script src="fortune.js?v=2"></script><script>
 const cards=[
  ['雨歇','小雨初收遠岫明\n且循石徑聽溪聲','局勢漸漸明朗時，可以先走一小段，沿路看見的新線索會幫你調整方向。'],
  ['舟待潮','渡口晨光照繫舟\n潮來自有一篙柔','等待時可以做一點準備，也可以先定好回頭檢視的日子。'],
@@ -17,31 +17,114 @@ const cards=[
  ['山徑','山徑分岔各生苔\n行到回頭見路開','每條路都有代價。想想哪一種代價是你現在願意承擔的。'],
  ['新芽','舊籬斜倚春泥暖\n一點新芽向日開','留意最近已經出現的小變化，看看有哪些值得繼續投入。']
 ];
-const steps={'整體方向':'寫下一件你能掌握的事，今天留十分鐘試做。','感情':'先寫下你想讓對方理解的一件事，再想想適合開口的時機。','工作與學業':'列出目前最需要釐清的一個問題，找一位了解情況的人請教。','人際關係':'想一句你能平靜說出的話，描述你觀察到的事和你的需求。'};
+const steps={
+ '整體方向':'寫下一件你能掌握的事，今天留十分鐘試做。',
+ '感情':'先寫下你想讓對方理解的一件事，再想想適合開口的時機。',
+ '工作與學業':'列出目前最需要釐清的一個問題，找一位了解情況的人請教。',
+ '人際關係':'想一句你能平靜說出的話，描述你觀察到的事和你的需求。',
+ '財務':'挑三筆最近的支出，記下金額與用途，再看看哪個分類需要釐清。',
+ '身心':'找出今天一段可以休息的時間，先把一件能延後的事移開。'
+};
 const byId=id=>document.getElementById(id);
 const form=byId('form'),result=byId('result'),title=byId('title'),feedback=byId('feedback');
+const questionInput=byId('question'),questionError=byId('question-error'),choices=byId('choices');
+const {days,todayInTaipei,digest,pick,safetyRoute,supportText,separateIssues,personalLine}=fortuneDemo;
 let promptText='';
-form.addEventListener('submit',event=>{
- event.preventDefault();
- const topic=byId('topic').value,question=byId('question').value.trim();
- const {days,todayInTaipei,digest,pick,safetyResponse}=fortuneDemo;
- const support=safetyResponse(question);
- const reveal=()=>{feedback.textContent='';form.hidden=true;result.hidden=false;title.focus();};
- for(const id of ['poem','step','daily','copy']) byId(id).hidden=Boolean(support);
- if(support){title.textContent='先照顧此刻的你';byId('meaning').textContent=support;promptText='';reveal();return;}
+let shownAt=-Infinity;
+
+function showPage(heading, message, isReading=false) {
+ title.textContent=heading;
+ byId('meaning').textContent=message;
+ for(const id of ['poem','step','daily','copy']) byId(id).hidden=!isReading;
+ choices.replaceChildren();
+ feedback.textContent='';
+ form.hidden=true;
+ result.hidden=false;
+ shownAt=performance.now();
+ title.focus();
+}
+
+function addChoice(label, onSelect) {
+ const button=document.createElement('button');
+ button.type='button';
+ button.textContent=label;
+ button.addEventListener('click',onSelect);
+ choices.append(button);
+}
+
+function draw(topic, question) {
  const today=todayInTaipei();
  const [name,poem,meaning]=cards[pick(topic,question,cards.length,today)];
  const [color,direction,action]=days[digest(today)%days.length];
+ byId('poem').textContent=poem;
  byId('daily').textContent='今日開運｜'+color+'・'+direction+'・宜'+action+'・忌把行程塞滿';
-  title.textContent=name;byId('poem').textContent=poem;byId('meaning').textContent=meaning;
- byId('step').textContent=topic+'｜'+(steps[topic] ?? '寫下一個你想釐清的問題，先整理目前知道的資訊。');
+ byId('step').textContent=topic+'｜'+steps[topic];
  promptText=['請用繁體中文，根據以下原創籤詩和我的心事，提供一段溫和、具體的反思。解釋詩意如何對應我的處境，再給我一個能自行決定的小行動。把籤詩當作反思素材，避免預測結果或替我做決定。','主題：'+topic,'問題：'+(question||'我想探索這個主題，沒有特定問題。'),'籤名：'+name,poem].join('\n');
- feedback.textContent='';form.hidden=true;result.hidden=false;title.focus();
+ showPage(name,[personalLine(topic,question),meaning].filter(Boolean).join(' '),true);
+}
+
+function chooseIssue(topic, question) {
+ const issues=separateIssues(question);
+ if (!issues.length) {
+  draw(topic,question);
+  return;
+ }
+ showPage('今天想先問哪一件？','選一件心事，就能為這件事抽籤。');
+ for(const issue of issues) addChoice(issue,()=>draw(topic,issue));
+}
+
+function continueQuestion(topic, question) {
+ if (safetyRoute(question, true)==='medication') {
+  showPage('先照顧此刻的你','你提到了用藥的疑問。請先向開藥的醫師或藥師確認，再決定如何調整。');
+  return;
+ }
+ chooseIssue(topic,question);
+}
+
+function validateLength() {
+ const excess=[...questionInput.value].length-500;
+ questionError.hidden=excess<=0;
+ questionError.textContent=excess>0?'心事超出 '+excess+' 字，請縮短至 500 字以內。':'';
+ if(excess>0) questionInput.setAttribute('aria-invalid','true');
+ else questionInput.removeAttribute('aria-invalid');
+ return excess<=0;
+}
+
+questionInput.addEventListener('input',validateLength);
+form.addEventListener('submit',event=>{
+ event.preventDefault();
+ if(form.hidden) return;
+ const topic=byId('topic').value,question=questionInput.value.trim();
+ const route=safetyRoute(question);
+ if(route==='support'){
+  showPage('先照顧此刻的你',supportText);
+  return;
+ }
+ if(!validateLength()){
+  questionInput.focus();
+  return;
+ }
+ if(route==='confirm'){
+  showPage('先確認你現在的狀況','想先確認，你現在有傷害自己的念頭嗎？');
+  addChoice('有，或我不確定',()=>showPage('先照顧此刻的你',supportText));
+  addChoice('沒有',()=>continueQuestion(topic,question));
+  return;
+ }
+ continueQuestion(topic,question);
 });
-byId('reset').onclick=()=>{result.hidden=true;form.hidden=false;byId('question').focus();};
+
+function ignoreActivationAfterReveal(event) {
+ if(event.detail>1 && performance.now()-shownAt<500){
+  event.preventDefault();
+  event.stopPropagation();
+  title.focus();
+ }
+}
+document.addEventListener('mousedown',ignoreActivationAfterReveal,true);
+document.addEventListener('click',ignoreActivationAfterReveal,true);
+byId('reset').onclick=()=>{result.hidden=true;form.hidden=false;questionInput.focus();};
 byId('copy').onclick=async()=>{
  try{await navigator.clipboard.writeText(promptText);feedback.textContent='已複製。貼到你常用的 AI 即可解籤。';}
  catch{feedback.replaceChildren();const field=document.createElement('textarea');field.value=promptText;field.readOnly=true;field.setAttribute('aria-label','AI 解籤提示詞');feedback.append('請手動複製下方提示詞。',field);field.select();}
 };
 </script></html>
-

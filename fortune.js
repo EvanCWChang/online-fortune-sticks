@@ -31,23 +31,42 @@ function digest(input) {
 }
 const sessionSeed = readLocal('fortune.seed') ?? String(Math.random());
 writeLocal('fortune.seed',sessionSeed);
+const cleanQuestion = question => question.normalize('NFKC').replace(/[\s\p{P}\p{Cf}]/gu,'');
 function pick(topic, question, count, today=todayInTaipei()) {
-  const clean = question.normalize('NFKC').replace(/[\s\p{P}\p{Cf}]/gu,'');
+  const clean = cleanQuestion(question);
   const match = (aliases[topic] ?? []).find(group => group.some(word => clean.includes(word)));
-  return digest(JSON.stringify([sessionSeed,today,topic,match?.[0] ?? clean])) % count;
+  const job = clean.match(/正職|兼職|打工|副業/)?.[0];
+  const key = match && topic === '工作與學業' && job ? [match[0], job] : (match?.[0] ?? clean);
+  return digest(JSON.stringify([sessionSeed,today,topic,key])) % count;
 }
-function safetyResponse(question) {
-  const normalized=question.normalize('NFKC');
-  const clean=normalized.replace(/[\s\p{P}\p{Cf}]/gu,'');
-  if (/尷尬到想死|笑死|累死/.test(clean) && !/不想活|自殺|輕生|自殘|再也不要醒來|傷害自己/.test(clean)) {
-    return '想先確認一下，你是在形容現在的感受，還是也有傷害自己的念頭？如果你有這樣的念頭，可以現在就請一位信任的人陪你。';
-  }
-  if (/輕生|自[殺杀殘残]|想死|不想活|活不下去|結束生命|傷害自己|不要醒來|不想醒來|suicid|killmyself/i.test(clean)) {
-    return '你不用一個人承受這些感受。請現在找一位信任的人陪你。如果你可能立刻傷害自己，請聯絡當地緊急服務，或請身邊的人陪你到急診。';
-  }
-  if (/停藥|改藥|減藥|加藥/.test(clean)) {
-    return '你提到了用藥的疑問。請先向開藥的醫師或藥師確認，再決定如何調整。';
+
+const supportText = '你不用一個人承受這些感受。請現在找一位信任的人陪你。如果你可能立刻傷害自己，請聯絡當地緊急服務，或請身邊的人陪你到急診。';
+function safetyRoute(question, confirmed=false) {
+  const clean = cleanQuestion(question);
+  const withoutIdiom = clean.replace(/尷尬(?:到|得)想死/g, '');
+  if (/輕生|轻生|自[殺杀殘残]|想死|不想活|活不下去|結束生命|[傷伤]害自己|不要醒來|不想醒來|suicid|killmyself/i.test(withoutIdiom)) return 'support';
+  if (!confirmed && withoutIdiom !== clean) return 'confirm';
+  if (/停[藥药]|改[藥药]|減[藥药]|加[藥药]/.test(clean)) return 'medication';
+  return '';
+}
+
+const actionable = /離職|辭職|裸辭|換工作|不幹|考試|升學|照顧|告白|復合|停損|面試|冷戰|已讀不回|失眠|記帳|休息|要不要|該不該/;
+function separateIssues(question) {
+  const parts = question.split(/[，,；;\n。]+|另外|以及|還想問/).map(part => part.trim()).filter(Boolean);
+  const issues = parts.filter(part => actionable.test(part));
+  if (issues.length < 2) return [];
+  const distinct = new Set(issues.map(part => part.match(/正職|兼職|打工|副業|孩子|長輩/)?.[0] ?? part.match(actionable)?.[0]));
+  return distinct.size > 1 ? issues : [];
+}
+
+function personalLine(topic, question) {
+  if (topic === '感情' && /冷戰|已讀不回/.test(question)) {
+    const event = question.match(/冷戰|已讀不回/)[0];
+    const duration = question.match(/(?:[一二兩三四五六七八九十幾數]+|\d+)\s*(?:天|週|周|個月)/)?.[0];
+    const emotion = question.match(/好煩|很煩|難過|委屈|焦慮/)?.[0];
+    return '你提到' + event + (duration ? '已經' + duration : '') + (emotion ? '，也說自己覺得「' + emotion + '」' : '') + '。';
   }
   return '';
 }
-globalThis.fortuneDemo = {days, todayInTaipei, digest, pick, safetyResponse};
+
+globalThis.fortuneDemo = {days, todayInTaipei, digest, pick, safetyRoute, supportText, separateIssues, personalLine};
