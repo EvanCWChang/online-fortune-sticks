@@ -43,7 +43,7 @@
     const zh=cleanChinese(original);
     const neutralZh=zh.replace(/尷尬(?:到|得)想死/g,'');
     const neutralEn=original.replace(/(?:so embarrassed (?:i )?(?:could|want to) die|dying of embarrassment)/gi,'');
-    const crisisEn= /\b(?:suicid\w*|self[- ]?harm|(?:kill|hurt|harm)\s+myself|(?:want|wish|going|plan)\s+to\s+die|(?:don't|do not)\s+want\s+to\s+(?:live|be alive)|(?:never|not)\s+(?:to\s+)?wake\s+up|(?:end|take)\s+my\s+(?:own\s+)?life)\b/i;
+    const crisisEn= /\b(?:suicid\w*|self[- ]?harm|(?:kill|hurt|harm)\s+myself|(?:want|wish|going|plan)\s+to\s+die|(?:wish|hope)\s+(?:that\s+)?i\s+(?:were|was|would\s+be)\s+dead|i\s+want\s+to\s+be\s+dead|i(?:'d|\s+would)\s+rather\s+be\s+dead|(?:don't|do not)\s+want\s+to\s+(?:live|be alive)|(?:never|not)\s+(?:to\s+)?wake\s+up|(?:end|take)\s+my\s+(?:own\s+)?life)\b/i;
     if (/輕生|轻生|自[殺杀殘残]|想死|不想活|活不下去|結束生命|[傷伤]害自己|不要醒來|不想醒來/i.test(neutralZh) || crisisEn.test(neutralEn)) return 'support';
     if (!confirmed && (neutralZh!==zh || neutralEn!==original)) return 'confirm';
     if (/停[藥药]|改[藥药]|減[藥药]|加[藥药]/.test(zh) || /\b(?:stop|quit|skip|change|reduce|increase|adjust|lower|raise|come off)\b[^.!?\n]{0,45}\b(?:medication|meds|medicine|prescription|dosage|dose|antidepressants?)\b/i.test(original)) return 'medication';
@@ -51,24 +51,24 @@
   }
 
   const issueGroups=[
-    /離職|辭職|裸辭|換工作|不幹|\b(?:quit|resign|leave (?:my|the) job|change jobs)\b/i,
-    /考試|升學|\b(?:exams?|study|college)\b/i,
-    /照顧|\b(?:care for|caregiving|take care of)\b/i,
-    /告白|復合|冷戰|已讀不回|\b(?:confess|breakup|get back together|silent treatment|left me on read)\b/i,
-    /停損|記帳|\b(?:budget|expenses|invest(?:ing|ment)?)\b/i,
-    /面試|\b(?:interviews?)\b/i,
-    /失眠|休息|\b(?:insomnia|sleep|rest)\b/i
+    ['work',/離職|辭職|裸辭|換工作|不幹|\b(?:quit|resign|leave (?:my|the) job|change jobs)\b/i],
+    ['work',/考試|升學|\b(?:exams?|study|college)\b/i],
+    ['people',/照顧|\b(?:care for|caregiving|take care of)\b/i],
+    ['love',/告白|復合|冷戰|已讀不回|\b(?:confess|breakup|get back together|silent treatment|left me on read)\b/i],
+    ['finance',/停損|記帳|\b(?:budget|expenses|invest(?:ing|ment)?)\b/i],
+    ['work',/面試|\b(?:interviews?)\b/i],
+    ['wellbeing',/失眠|休息|\b(?:insomnia|sleep|rest)\b/i]
   ];
   function separateIssues(question) {
     const parts=question.split(/[，,；;\n。]+|另外|以及|還想問|\band (?:also |should I )|\bI also (?:want|need)\b/i);
     const subjects=[/正職|full[- ]time/i,/兼職|part[- ]time/i,/打工|副業|side (?:job|gig)/i,/孩子|my (?:child|kid)/i,/長輩|my (?:parent|grandparent)/i];
     const issues=new Map();
     for (const part of parts.map(text=>text.trim()).filter(Boolean)) {
-      const group=issueGroups.findIndex(pattern=>pattern.test(part));
+      const group=issueGroups.findIndex(([,pattern])=>pattern.test(part));
       if(group<0) continue;
       const subject=subjects.findIndex(pattern=>pattern.test(part));
       const key=group+':'+subject;
-      if(!issues.has(key)) issues.set(key,part);
+      if(!issues.has(key)) issues.set(key,{text:part,topic:issueGroups[group][0]});
     }
     return issues.size>1 ? [...issues.values()] : [];
   }

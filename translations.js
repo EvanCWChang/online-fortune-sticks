@@ -11,7 +11,7 @@ const days = [
 const topicIds=['general','love','work','people','finance','wellbeing'];
 const zhTopics=Object.fromEntries(topicIds.map((id,index)=>[id,['整體方向','感情','工作與學業','人際關係','財務','身心'][index]]));
 const zh={
- shareLink:'複製籤卡連結',download:'下載籤卡圖片',linkCopied:'已複製籤卡連結。',downloadFailed:'無法產生圖片，仍可複製籤卡連結。',
+ shareLink:'複製籤卡連結',previewImage:'預覽籤卡圖片',download:'下載 PNG',linkCopied:'已複製籤卡連結。',downloadFailed:'無法產生圖片，仍可複製籤卡連結。',
  brand:'心誠解籤亭',language:'語言',title:'心誠解籤亭 Xin Qian｜線上抽籤、求籤與解籤',
  hero:'心有一問，抽一支籤。',intro:'把此刻的心事放在這裡。借一首籤詩，想想接下來能做的一件事。',
  formTitle:'寫下你的心事',topicLabel:'想問哪一方面？',questionLabel:'你的問題（選填）',
@@ -32,7 +32,7 @@ const zh={
  prompt:(topic,question,name,poem)=>['請用繁體中文，根據以下原創籤詩和我的心事，提供一段溫和、具體的反思及一個小行動。把籤詩當作反思素材，避免預測結果或替我做決定。','主題：'+topic,'問題：'+(question||'我想探索這個主題，沒有特定問題。'),'籤名：'+name,poem].join('\n')
 };
 const en={
- shareLink:'Copy slip link',download:'Download slip image',linkCopied:'Slip link copied.',downloadFailed:'Could not create the image. You can still copy the slip link.',
+ shareLink:'Copy slip link',previewImage:'Preview slip image',download:'Download PNG',linkCopied:'Slip link copied.',downloadFailed:'Could not create the image. You can still copy the slip link.',
  brand:'Xin Qian',language:'Language',title:'Xin Qian | Online Fortune Sticks',
  hero:'What’s on your mind?',intro:'Draw an original fortune poem and find one small step you can take.',
  formTitle:'Share what’s on your mind',topicLabel:'What would you like to ask about?',questionLabel:'Your question (optional)',

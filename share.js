@@ -8,7 +8,7 @@
     return url.href;
   }
 
-  function downloadCard(id, locale, [title,poem,,action]) {
+  function renderCard(locale, [title,poem,,action]) {
     const canvas=document.createElement('canvas');
     canvas.width=1080;
     canvas.height=1080;
@@ -54,10 +54,7 @@
     content(true);
     ctx.restore();
     text('evancwchang.github.io/online-fortune-sticks',947,18,'#544c3e');
-    const link=document.createElement('a');
-    link.download=`xin-qian-${id}.png`;
-    link.href=canvas.toDataURL('image/png');
-    link.click();
+    return canvas.toDataURL('image/png');
   }
-  globalThis.fortuneShare={shareUrl,downloadCard};
+  globalThis.fortuneShare={shareUrl,renderCard};
 })();

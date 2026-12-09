@@ -76,7 +76,7 @@
     } else if(view.type==='choose'){
       title.textContent=t.choose;
       byId('meaning').textContent=t.chooseBody;
-      for(const issue of view.issues) addChoice(issue,()=>draw(view.topic,issue,view.mood));
+      for(const issue of view.issues) addChoice(issue.text,()=>draw(issue.topic,issue.text,view.mood));
     } else if(view.type==='confirm'){
       title.textContent=t.confirm;
       byId('meaning').textContent=t.confirmBody;
@@ -108,6 +108,7 @@
     view=next;
     copyStatus='';
     byId('share-feedback').replaceChildren();
+    byId('share-image').hidden=true;
     saveStatus='';
     original.open=false;
     actions.open=Boolean(next.saved);
@@ -175,6 +176,7 @@
     writeLocal('fortune.language',locale);
     copyStatus='';
     byId('share-feedback').replaceChildren();
+    byId('share-image').hidden=true;
     setLanguage();
   });
   byId('reset').onclick=()=>{
@@ -227,7 +229,19 @@
     }
   };
   byId('share-download').onclick=()=>{
-    try { fortuneShare.downloadCard(view.slip,locale,currentCard()); }
+    try {
+      const figure=byId('share-image');
+      const img=figure.querySelector('img');
+      const [title]=currentCard();
+      const url=fortuneShare.renderCard(locale,currentCard());
+      const link=byId('image-file');
+      img.src=url;
+      img.alt=title;
+      link.href=url;
+      link.download='xin-qian-'+view.slip+'.png';
+      figure.hidden=false;
+      link.focus();
+    }
     catch { shareFeedback.textContent=texts().downloadFailed; }
   };
 

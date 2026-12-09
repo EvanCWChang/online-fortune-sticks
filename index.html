@@ -157,6 +157,9 @@ footer { padding-bottom: 24px; font-size: .875rem; }
 #share-feedback { width: 100%; margin: 0; }
 #share-feedback:empty { display: none; }
 #share-feedback input { width: 100%; font: inherit; }
+#share-image { width: 100%; max-width: 26rem; margin: 10px 0 0; }
+#share-image img { display: block; width: 100%; height: auto; }
+#share-image a { display: inline-block; margin-top: 8px; color: #783628; font-weight: 650; }
 </style>
 <header>
  <span class="brand"><span class="seal" aria-hidden="true">籤</span><span data-copy="brand">心誠解籤亭</span></span>
@@ -185,13 +188,13 @@ footer { padding-bottom: 24px; font-size: .875rem; }
   <button id="again" type="button" data-copy="again">再抽一支</button>
   <div id="share-tools" hidden>
     <button id="share-link" type="button" class="secondary" data-copy="shareLink">複製籤卡連結</button>
-    <button id="share-download" type="button" class="secondary" data-copy="download">下載籤卡圖片</button>
-    <p id="share-feedback" role="status"></p>
+    <button id="share-download" type="button" class="secondary" data-copy="previewImage">預覽籤卡圖片</button>
+    <p id="share-feedback" role="status"></p><figure id="share-image" hidden><img alt="" width="1080" height="1080"><a id="image-file" data-copy="download">下載 PNG</a></figure>
   </div>
   <button id="copy" type="button" data-copy="copy">複製 AI 解籤提示詞</button>
   <p id="feedback" role="status"></p><button id="reset" class="secondary" type="button" data-copy="back">回到心事</button>
  </section>
 </section></main>
 <footer data-copy="footer">原創籤詩・可將提示詞貼到常用的 AI，請它針對你的問題解籤。</footer>
-<script src="fortune.js?v=5"></script><script src="translations.js?v=4"></script><script src="cards.js?v=2"></script><script src="card-library.js?v=1"></script><script src="share.js?v=2"></script><script src="app.js?v=4"></script>
+<script src="fortune.js?v=6"></script><script src="translations.js?v=5"></script><script src="cards.js?v=2"></script><script src="card-library.js?v=1"></script><script src="share.js?v=3"></script><script src="app.js?v=5"></script>
 </html>
