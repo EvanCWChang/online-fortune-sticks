@@ -58,6 +58,7 @@
     if (!view) return;
     const t=texts();
     const reading=view.type==='reading';
+    byId('share-tools').hidden=!reading;
     for(const id of ['poem','reading-label','actions','luck','again','copy']) byId(id).hidden=!reading;
     original.hidden=!reading || locale!=='en';
     choices.replaceChildren();
@@ -104,6 +105,7 @@
   function show(next) {
     view=next;
     copyStatus='';
+    byId('share-feedback').replaceChildren();
     saveStatus='';
     original.open=false;
     actions.open=Boolean(next.saved);
@@ -170,6 +172,7 @@
     locale=language.value;
     writeLocal('fortune.language',locale);
     copyStatus='';
+    byId('share-feedback').replaceChildren();
     setLanguage();
   });
   byId('reset').onclick=()=>{
@@ -202,5 +205,34 @@
     copyStatus=status;
     renderFeedback()?.select();
   };
+  const shareFeedback=byId('share-feedback');
+  byId('share-link').onclick=async()=>{
+    const source=view;
+    const currentLocale=locale;
+    const url=fortuneShare.shareUrl(source.slip,currentLocale);
+    let copied=true;
+    try { await navigator.clipboard.writeText(url); }
+    catch { copied=false; }
+    if(view!==source || locale!==currentLocale) return;
+    if(copied) shareFeedback.textContent=texts().linkCopied;
+    else {
+      const field=document.createElement('input');
+      field.value=url;
+      field.readOnly=true;
+      field.setAttribute('aria-label',texts().shareLink);
+      shareFeedback.replaceChildren(field);
+      field.select();
+    }
+  };
+  byId('share-download').onclick=()=>{
+    try { fortuneShare.downloadCard(view.slip,locale,currentCard()); }
+    catch { shareFeedback.textContent=texts().downloadFailed; }
+  };
+
+  const params=new URLSearchParams(location.search);
+  const sharedCard=cardsById.get(params.get('slip'));
+  const sharedLocale=params.get('lang');
+  if(sharedCard && Object.hasOwn(fortuneTranslations,sharedLocale)) locale=sharedLocale;
   setLanguage();
+  if(sharedCard) openReading('general','','any',sharedCard.id,true);
 })();

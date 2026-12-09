@@ -1,5 +1,11 @@
 <!doctype html>
 <html lang="zh-Hant"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>心誠解籤亭 Xin Qian｜線上抽籤、求籤與解籤</title><meta name="description" content="心誠解籤亭 Xin Qian 是線上求籤工具。自由輸入心事，抽原創籤詩，查看籤意、行動建議與今日開運提示。Online fortune stick drawing and reflection.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Xin Qian · 心誠解籤亭">
+<meta property="og:description" content="Draw an original Chinese fortune slip. Find one small step you can take today.">
+<meta property="og:image" content="https://evancwchang.github.io/online-fortune-sticks/preview.png">
+<meta property="og:image:alt" content="Xin Qian and a sample fortune slip titled Light Under the Door">
+<meta name="twitter:card" content="summary_large_image">
 <style>
 * { box-sizing: border-box; }
 body {
@@ -146,6 +152,11 @@ footer { padding-bottom: 24px; font-size: .875rem; }
 #actions p, #luck p { margin-block: 8px 0; }
 #again { background: #823d2f; color: #fff7e7; }
 #save-feedback:empty { display: none; }
+#share-tools { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+#share-tools button { flex: 1 1 9rem; margin: 0; }
+#share-feedback { width: 100%; margin: 0; }
+#share-feedback:empty { display: none; }
+#share-feedback input { width: 100%; font: inherit; }
 </style>
 <header>
  <span class="brand"><span class="seal" aria-hidden="true">籤</span><span data-copy="brand">心誠解籤亭</span></span>
@@ -172,10 +183,15 @@ footer { padding-bottom: 24px; font-size: .875rem; }
   <details id="actions"><summary data-copy="next">今天能做的一步</summary><p id="step"></p><button type="button" class="secondary" id="save" data-copy="save">留作我的下一步</button><p id="save-feedback" role="status"></p></details>
   <details id="luck"><summary data-copy="luck">今日開運三寶</summary><p id="daily"></p></details>
   <button id="again" type="button" data-copy="again">再抽一支</button>
+  <div id="share-tools" hidden>
+    <button id="share-link" type="button" class="secondary" data-copy="shareLink">複製籤卡連結</button>
+    <button id="share-download" type="button" class="secondary" data-copy="download">下載籤卡圖片</button>
+    <p id="share-feedback" role="status"></p>
+  </div>
   <button id="copy" type="button" data-copy="copy">複製 AI 解籤提示詞</button>
   <p id="feedback" role="status"></p><button id="reset" class="secondary" type="button" data-copy="back">回到心事</button>
  </section>
 </section></main>
 <footer data-copy="footer">原創籤詩・可將提示詞貼到常用的 AI，請它針對你的問題解籤。</footer>
-<script src="fortune.js?v=4"></script><script src="translations.js?v=2"></script><script src="cards.js?v=1"></script><script src="app.js?v=2"></script>
+<script src="fortune.js?v=4"></script><script src="translations.js?v=3"></script><script src="cards.js?v=1"></script><script src="share.js?v=1"></script><script src="app.js?v=3"></script>
 </html>
