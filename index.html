@@ -169,14 +169,14 @@ footer { padding-bottom: 24px; font-size: .875rem; }
   <label for="mood" data-copy="mood">今天需要什麼？</label>
   <select id="mood"><option value="any">讓籤給我驚喜</option><option value="calm">想安心一下</option><option value="action">想開始行動</option><option value="perspective">想換個角度</option></select>
   <label for="topic" data-copy="topicLabel">想問哪一方面？</label>
-  <select id="topic"><option value="general">整體方向</option><option value="love">感情</option><option value="work">工作與學業</option><option value="people">人際關係</option><option value="finance">財務</option><option value="wellbeing">身心</option></select>
+  <select id="topic"><option value="all">不限主題</option><option value="general">整體方向</option><option value="love">感情</option><option value="work">工作與學業</option><option value="people">人際關係</option><option value="finance">財務</option><option value="wellbeing">身心</option></select>
   <label for="question" data-copy="questionLabel">你的問題（選填）</label>
   <textarea id="question" aria-describedby="question-limit question-error" placeholder="例如：我該怎麼面對最近工作上的變動？"></textarea>
   <p id="question-limit" data-copy="limit">最多 500 字</p><p id="question-error" role="alert" hidden></p>
   <button data-copy="draw">抽一支籤</button><button id="resume" class="secondary" type="button" data-copy="resume" hidden>查看我留下的下一步</button>
  </form>
  <section id="result" hidden aria-labelledby="title">
-  <h2 id="title" tabindex="-1"></h2><div id="poem" class="poem"></div>
+  <p id="card-category" class="reading-label"></p><h2 id="title" tabindex="-1"></h2><div id="poem" class="poem"></div>
   <details id="original" hidden><summary>中文原詩</summary><p id="original-poem" class="poem" lang="zh-Hant"></p></details>
   <p id="reading-label" class="reading-label" data-copy="reading">籤意</p>
   <p id="meaning"></p><div id="choices"></div>
@@ -193,5 +193,5 @@ footer { padding-bottom: 24px; font-size: .875rem; }
  </section>
 </section></main>
 <footer data-copy="footer">原創籤詩・可將提示詞貼到常用的 AI，請它針對你的問題解籤。</footer>
-<script src="fortune.js?v=4"></script><script src="translations.js?v=3"></script><script src="cards.js?v=1"></script><script src="share.js?v=2"></script><script src="app.js?v=3"></script>
+<script src="fortune.js?v=5"></script><script src="translations.js?v=4"></script><script src="cards.js?v=2"></script><script src="card-library.js?v=1"></script><script src="share.js?v=2"></script><script src="app.js?v=4"></script>
 </html>

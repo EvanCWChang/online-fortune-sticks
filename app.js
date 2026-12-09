@@ -59,11 +59,13 @@
     const t=texts();
     const reading=view.type==='reading';
     byId('share-tools').hidden=!reading;
-    for(const id of ['poem','reading-label','actions','luck','again','copy']) byId(id).hidden=!reading;
+    for(const id of ['poem','card-category','reading-label','actions','luck','again','copy']) byId(id).hidden=!reading;
     original.hidden=!reading || locale!=='en';
     choices.replaceChildren();
     if(reading) {
       const [name,poem,meaning,action]=currentCard();
+      const {topic,mood}=cardsById.get(view.slip);
+      byId('card-category').textContent=t.topics[topic]+' · '+t.moods[mood];
       title.textContent=name;
       byId('poem').textContent=poem;
       byId('original-poem').textContent=cardsById.get(view.slip)['zh-Hant'][1];
@@ -128,7 +130,7 @@
   }
 
   function draw(topic, question, mood) {
-    openReading(topic,question,mood,nextSlip(fortuneCards,mood));
+    openReading(topic,question,mood,nextSlip(fortuneCards,mood,topic));
   }
   function continueQuestion(topic, question, mood) {
     if(safetyRoute(question,true)==='medication') {
@@ -193,7 +195,7 @@
   };
   resume.onclick=()=>{
     const card=cardsById.get(savedId);
-    if(card) openReading('general','',card.mood,card.id,true);
+    if(card) openReading(card.topic,'',card.mood,card.id,true);
   };
   byId('copy').onclick=async()=>{
     const source=view;
@@ -234,5 +236,5 @@
   const sharedLocale=params.get('lang');
   if(sharedCard && Object.hasOwn(fortuneTranslations,sharedLocale)) locale=sharedLocale;
   setLanguage();
-  if(sharedCard) openReading('general','','any',sharedCard.id,true);
+  if(sharedCard) openReading('all','','any',sharedCard.id,true);
 })();

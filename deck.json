@@ -4,6 +4,7 @@
     {
       "id": "shore",
       "mood": "calm",
+      "topic": "wellbeing",
       "zh-Hant": {
         "title": "岸邊一刻",
         "poem": "潮水把腳印帶走，\n沙灘還能接住下一步。",
@@ -20,6 +21,7 @@
     {
       "id": "cup",
       "mood": "calm",
+      "topic": "wellbeing",
       "zh-Hant": {
         "title": "杯中留白",
         "poem": "茶倒到七分滿，\n端著走，才不怕灑。",
@@ -36,6 +38,7 @@
     {
       "id": "bench",
       "mood": "calm",
+      "topic": "wellbeing",
       "zh-Hant": {
         "title": "雨棚下",
         "poem": "雨棚借你半步乾地，\n坐一會，路還在。",
@@ -52,6 +55,7 @@
     {
       "id": "unfold",
       "mood": "calm",
+      "topic": "general",
       "zh-Hant": {
         "title": "攤開一角",
         "poem": "摺了太久的紙，\n先攤開一角，就看見一行字。",
@@ -68,6 +72,7 @@
     {
       "id": "pocket",
       "mood": "calm",
+      "topic": "general",
       "zh-Hant": {
         "title": "留一盞燈",
         "poem": "屋裡只留一盞燈，\n也照得見桌上的手。",
@@ -84,6 +89,7 @@
     {
       "id": "thread",
       "mood": "calm",
+      "topic": "general",
       "zh-Hant": {
         "title": "一條線頭",
         "poem": "結還盤著，\n手裡已摸到一條線頭。",
@@ -100,6 +106,7 @@
     {
       "id": "door",
       "mood": "action",
+      "topic": "work",
       "zh-Hant": {
         "title": "門縫有光",
         "poem": "門還沒開，光先從縫裡進來。\n今晚先看清，自己想走向哪裡。",
@@ -116,6 +123,7 @@
     {
       "id": "bridge",
       "mood": "action",
+      "topic": "love",
       "zh-Hant": {
         "title": "橋先搭一端",
         "poem": "橋可以先搭一端，\n話也可以先有一個開頭。",
@@ -132,6 +140,7 @@
     {
       "id": "page",
       "mood": "action",
+      "topic": "work",
       "zh-Hant": {
         "title": "還有半頁",
         "poem": "紅筆只圈住一題。\n翻過去，還有半頁是空白。",
@@ -148,6 +157,7 @@
     {
       "id": "corner",
       "mood": "action",
+      "topic": "general",
       "zh-Hant": {
         "title": "起一個角",
         "poem": "風掀起地圖的一角，\n剛好露出腳下這條街。",
@@ -164,6 +174,7 @@
     {
       "id": "first-mark",
       "mood": "action",
+      "topic": "work",
       "zh-Hant": {
         "title": "第一筆",
         "poem": "筆尖沾了墨，\n先在紙邊試一筆。",
@@ -180,6 +191,7 @@
     {
       "id": "basket",
       "mood": "action",
+      "topic": "general",
       "zh-Hant": {
         "title": "提一個籃子",
         "poem": "攤上選擇太多，\n今天手裡只提一個籃子。",
@@ -196,6 +208,7 @@
     {
       "id": "window",
       "mood": "perspective",
+      "topic": "general",
       "zh-Hant": {
         "title": "換扇窗",
         "poem": "從這扇窗只見一堵牆，\n隔壁窗還看得見一棵樹。",
@@ -212,6 +225,7 @@
     {
       "id": "shadow",
       "mood": "perspective",
+      "topic": "wellbeing",
       "zh-Hant": {
         "title": "影子換邊",
         "poem": "下午的影子拖得很長，\n走過轉角，它就換了方向。",
@@ -228,6 +242,7 @@
     {
       "id": "drawer",
       "mood": "perspective",
+      "topic": "general",
       "zh-Hant": {
         "title": "沒找這一格",
         "poem": "櫃子還有一格沒拉開，\n你找的東西也許有第二個位置。",
@@ -244,6 +259,7 @@
     {
       "id": "footprints",
       "mood": "perspective",
+      "topic": "work",
       "zh-Hant": {
         "title": "回頭看一眼",
         "poem": "只顧著看坡頂，\n差點忘了腳下已有幾個腳印。",
@@ -260,6 +276,7 @@
     {
       "id": "translation",
       "mood": "perspective",
+      "topic": "general",
       "zh-Hant": {
         "title": "把問句換一面",
         "poem": "寫滿的紙翻過來，\n背面還能再問一次。",
@@ -276,6 +293,7 @@
     {
       "id": "seed",
       "mood": "perspective",
+      "topic": "general",
       "zh-Hant": {
         "title": "只埋一粒種子",
         "poem": "今天只埋下一粒種子，\n卻給明天留了一小塊地。",
@@ -287,6 +305,1400 @@
         "poem": "Plant a single seed today\nand leave a little ground for tomorrow.",
         "reflection": "A small effort need not pay off right away. It can give your future self one more option.",
         "action": "Spend five minutes doing something you might use later. Save one useful detail, write one question, or identify one person you could ask."
+      }
+    },
+    {
+      "id": "low-fog",
+      "mood": "calm",
+      "topic": "general",
+      "zh-Hant": {
+        "title": "霧裡的路標",
+        "poem": "霧遮遠山，腳邊的牌還亮著。",
+        "reflection": "看不見全程時，仍可辨認下一段。",
+        "action": "寫下今天唯一需要確認的資訊，想想可以去哪裡查。"
+      },
+      "en": {
+        "title": "A Sign in the Fog",
+        "poem": "Fog covers the hills. The sign at your feet is still bright.",
+        "reflection": "You can read the next turn even when the whole road is hidden.",
+        "action": "Write down one detail to confirm today and where you might check it."
+      }
+    },
+    {
+      "id": "soft-clock",
+      "mood": "calm",
+      "topic": "general",
+      "zh-Hant": {
+        "title": "鐘慢一拍",
+        "poem": "秒針停了一息，窗外沒有催促。",
+        "reflection": "短暫停頓能讓你聽見自己的節奏。",
+        "action": "設兩分鐘計時，先把手上的事放下，再決定要接回哪一件。"
+      },
+      "en": {
+        "title": "One Slow Tick",
+        "poem": "The second hand pauses. Nothing outside urges it on.",
+        "reflection": "A brief pause can help you hear your own pace.",
+        "action": "Set a two-minute timer. Put things down, then choose which one to pick back up."
+      }
+    },
+    {
+      "id": "stone-bowl",
+      "mood": "calm",
+      "topic": "general",
+      "zh-Hant": {
+        "title": "石盆接雨",
+        "poem": "石盆接得一滴，便有一圈漣漪。",
+        "reflection": "即使只能留出一點時間，也足以照顧一件重要的事。",
+        "action": "挑一件被忽略的小事，給它三分鐘。"
+      },
+      "en": {
+        "title": "Rain in a Stone Bowl",
+        "poem": "One drop meets stone and sends a ring across the bowl.",
+        "reflection": "Even a small pocket of time can make room for something important.",
+        "action": "Give a small neglected task three minutes."
+      }
+    },
+    {
+      "id": "open-shelf",
+      "mood": "calm",
+      "topic": "general",
+      "zh-Hant": {
+        "title": "空一格",
+        "poem": "架上空出一格，明天有地方放東西。",
+        "reflection": "留一些未安排的時間，是給自己保留選擇。",
+        "action": "從今天的安排中圈出一段可以留白的時間。"
+      },
+      "en": {
+        "title": "An Empty Shelf",
+        "poem": "One shelf is left empty. Tomorrow has somewhere to put things.",
+        "reflection": "Unscheduled time leaves you a choice.",
+        "action": "Find one stretch of today you can leave open."
+      }
+    },
+    {
+      "id": "short-ladder",
+      "mood": "action",
+      "topic": "general",
+      "zh-Hant": {
+        "title": "矮梯",
+        "poem": "牆太高，先踩手邊這一級。",
+        "reflection": "一個能立刻做的小步，會比完整計畫早給你回饋。",
+        "action": "把一項待辦改寫成一個動詞開頭、五分鐘能做的步驟。"
+      },
+      "en": {
+        "title": "A Short Ladder",
+        "poem": "The wall is high. Step onto the rung within reach.",
+        "reflection": "A small action can give you feedback before a full plan can.",
+        "action": "Rewrite a task as one five-minute step that starts with a verb."
+      }
+    },
+    {
+      "id": "ink-dots",
+      "mood": "action",
+      "topic": "general",
+      "zh-Hant": {
+        "title": "兩點墨",
+        "poem": "第一點落下，第二點才知道放哪。",
+        "reflection": "有些方向要在動手後才看得清。",
+        "action": "選一件想試的事，先做一個可以隨時停下的版本。"
+      },
+      "en": {
+        "title": "Two Drops of Ink",
+        "poem": "One drop lands. The second finds its place.",
+        "reflection": "Some directions become clear only after you begin.",
+        "action": "Make a tiny version of something you want to try, with an easy stopping point."
+      }
+    },
+    {
+      "id": "river-pebble",
+      "mood": "action",
+      "topic": "general",
+      "zh-Hant": {
+        "title": "投一顆石",
+        "poem": "河面一圈圈開，石頭早已離手。",
+        "reflection": "你可以完成自己的那一段，再觀察結果。",
+        "action": "選一封草稿、一個問題或一件待辦，把它推進一個可確認的進度。"
+      },
+      "en": {
+        "title": "A Pebble in the River",
+        "poem": "Ripples open on the river long after the pebble leaves your hand.",
+        "reflection": "Do the part you can do, then see what follows.",
+        "action": "Move a draft, question, or task forward by one visible step."
+      }
+    },
+    {
+      "id": "paper-boat",
+      "mood": "action",
+      "topic": "general",
+      "zh-Hant": {
+        "title": "紙船下水",
+        "poem": "紙船不等風停，只求能浮一程。",
+        "reflection": "一個低成本的小試驗可以幫你判斷值不值得繼續。",
+        "action": "訂一個十分鐘內可完成的試驗，寫下你想觀察的結果。"
+      },
+      "en": {
+        "title": "Launch the Paper Boat",
+        "poem": "The paper boat asks for one stretch of water.",
+        "reflection": "A modest experiment can show whether something deserves more effort.",
+        "action": "Plan a trial you can run in ten minutes and name what you will watch for."
+      }
+    },
+    {
+      "id": "turn-key",
+      "mood": "action",
+      "topic": "general",
+      "zh-Hant": {
+        "title": "試一把鑰匙",
+        "poem": "一串鑰匙有聲，手裡先捏一把。",
+        "reflection": "選項很多時，可以挑最容易確認的一個來試。",
+        "action": "列出三個選項，先挑一個今天能低成本確認的。"
+      },
+      "en": {
+        "title": "Try One Key",
+        "poem": "The keys jingle together. Your hand takes just one.",
+        "reflection": "With many options, start with the easiest one to test.",
+        "action": "List three options and choose one you can check cheaply today."
+      }
+    },
+    {
+      "id": "different-cup",
+      "mood": "perspective",
+      "topic": "general",
+      "zh-Hant": {
+        "title": "換個杯子",
+        "poem": "茶不改味，換了杯才看見顏色。",
+        "reflection": "問題本身也許沒變，描述方式可以讓你看見不同重點。",
+        "action": "把「這件事卡住了」改寫成一個更具體的問題。"
+      },
+      "en": {
+        "title": "A Different Cup",
+        "poem": "The tea tastes the same. A new cup shows its color.",
+        "reflection": "The situation may be the same, but a different description reveals another detail.",
+        "action": "Replace “I am stuck” with a more specific question."
+      }
+    },
+    {
+      "id": "hidden-stairs",
+      "mood": "perspective",
+      "topic": "general",
+      "zh-Hant": {
+        "title": "側門有梯",
+        "poem": "正門掛著鎖，側邊卻有半段樓梯。",
+        "reflection": "選項看似只剩兩個時，試找一條暫時的路。",
+        "action": "替眼前的兩個選項各寫一項限制，再列一個折衷做法。"
+      },
+      "en": {
+        "title": "Stairs at the Side",
+        "poem": "The front door is locked. Steps begin around the side.",
+        "reflection": "When a choice looks binary, look for a temporary route.",
+        "action": "Name a limitation of each option, then write down one middle path."
+      }
+    },
+    {
+      "id": "wind-vane",
+      "mood": "perspective",
+      "topic": "general",
+      "zh-Hant": {
+        "title": "風向標",
+        "poem": "旗子改了方向，旗桿還在原地。",
+        "reflection": "感受變化可以提供訊息。你也可以慢一點再行動。",
+        "action": "記下你剛才和現在最在意的各一件事。"
+      },
+      "en": {
+        "title": "The Wind Vane",
+        "poem": "The flag turns. The pole stays where it is.",
+        "reflection": "A change in feeling can tell you something. You can still wait before acting.",
+        "action": "Note what mattered most a moment ago and what matters most now."
+      }
+    },
+    {
+      "id": "old-map",
+      "mood": "perspective",
+      "topic": "general",
+      "zh-Hant": {
+        "title": "重看舊圖",
+        "poem": "舊地圖沒畫小巷，小巷還是通了。",
+        "reflection": "曾經有效的做法可以更新。新資訊值得留一個位置。",
+        "action": "寫下一條舊假設，再找一項支持或挑戰它的證據。"
+      },
+      "en": {
+        "title": "Revisit the Old Map",
+        "poem": "The map omits the alley. The alley goes through anyway.",
+        "reflection": "A once-useful approach can be updated when new information appears.",
+        "action": "Write down an old assumption and look for one piece of evidence for or against it."
+      }
+    },
+    {
+      "id": "high-window",
+      "mood": "perspective",
+      "topic": "general",
+      "zh-Hant": {
+        "title": "高窗",
+        "poem": "把椅子挪近，遠處就多了一排屋頂。",
+        "reflection": "從眼前以外的地方看，可能會增加一個可行選項。",
+        "action": "想像一週後回頭看今天，寫下你希望自己先釐清的問題。"
+      },
+      "en": {
+        "title": "The High Window",
+        "poem": "Move the chair closer and another row of rooftops appears.",
+        "reflection": "A viewpoint beyond the immediate moment can reveal another option.",
+        "action": "Imagine looking back in a week. What would you wish you had clarified today?"
+      }
+    },
+    {
+      "id": "closed-letter",
+      "mood": "calm",
+      "topic": "love",
+      "zh-Hant": {
+        "title": "先不寄出",
+        "poem": "信折好了，封口還留著。",
+        "reflection": "有話想說，也可以先留時間整理要怎麼說。",
+        "action": "寫一句最重要的話，先存在草稿。"
+      },
+      "en": {
+        "title": "Leave the Letter Open",
+        "poem": "The letter is folded. The envelope remains unsealed.",
+        "reflection": "You can want to say something and still take time to find the words.",
+        "action": "Write the one sentence that matters most and save it as a draft."
+      }
+    },
+    {
+      "id": "blank-bench",
+      "mood": "calm",
+      "topic": "love",
+      "zh-Hant": {
+        "title": "空一個座位",
+        "poem": "長椅留一個位，風也能坐一會。",
+        "reflection": "關係裡的空間可以用來釐清自己的需要。",
+        "action": "寫一句「現在我需要＿＿」，先讀給自己聽。"
+      },
+      "en": {
+        "title": "A Seat on the Bench",
+        "poem": "One seat stays empty. The breeze can sit awhile.",
+        "reflection": "Space in a relationship can help you hear what you need.",
+        "action": "Finish “Right now, I need ___” and read the sentence to yourself."
+      }
+    },
+    {
+      "id": "silent-phone",
+      "mood": "calm",
+      "topic": "love",
+      "zh-Hant": {
+        "title": "窗台上的手機",
+        "poem": "窗外的雨有聲，手機安靜著。",
+        "reflection": "一段沉默能讓人不安。先分開已知與猜測。",
+        "action": "寫下你確定知道的事，再寫一項你想等對方回答的事。"
+      },
+      "en": {
+        "title": "A Quiet Phone",
+        "poem": "Rain sounds beyond the window. The phone lies quiet.",
+        "reflection": "Silence can be unsettling. Separate what you know from what you imagine.",
+        "action": "Write one fact and one thing you would rather let the other person answer."
+      }
+    },
+    {
+      "id": "shared-table",
+      "mood": "calm",
+      "topic": "love",
+      "zh-Hant": {
+        "title": "各有一碗",
+        "poem": "同一張桌，各自端一碗熱湯。",
+        "reflection": "親近也容得下各自的感受和步調。",
+        "action": "列一項你能為自己做的事，再列一項需要兩人商量的事。"
+      },
+      "en": {
+        "title": "Two Bowls",
+        "poem": "At the same table, each person holds a bowl of hot soup.",
+        "reflection": "Closeness leaves room for separate feelings and rhythms.",
+        "action": "Name one thing you can do for yourself and one thing you would need to discuss together."
+      }
+    },
+    {
+      "id": "bell-knock",
+      "mood": "action",
+      "topic": "love",
+      "zh-Hant": {
+        "title": "敲門一聲",
+        "poem": "敲門一聲，就把耳朵留給裡頭。",
+        "reflection": "邀請對話時，可以讓自己說清楚，也讓對方有選擇。",
+        "action": "起草一句問時間的話，例如「這週有一天適合聊一下嗎？」"
+      },
+      "en": {
+        "title": "One Knock",
+        "poem": "Knock once and leave room to hear what comes from inside.",
+        "reflection": "An invitation can be clear and still give the other person a choice.",
+        "action": "Draft a question about timing, such as “Would any day this week work to talk?”"
+      }
+    },
+    {
+      "id": "two-lanterns",
+      "mood": "action",
+      "topic": "love",
+      "zh-Hant": {
+        "title": "各點一盞",
+        "poem": "兩盞燈各亮一處，才能照出桌面。",
+        "reflection": "把自己的感受說具體，對話就多一個可以回應的地方。",
+        "action": "用「我注意到＿＿，我感到＿＿，我希望＿＿」各填一項。"
+      },
+      "en": {
+        "title": "Two Lanterns",
+        "poem": "Each lamp lights a different corner of the same table.",
+        "reflection": "A specific feeling gives the other person something they can respond to.",
+        "action": "Complete three short phrases: “I noticed ___, I felt ___, I would like ___.”"
+      }
+    },
+    {
+      "id": "door-chain",
+      "mood": "action",
+      "topic": "love",
+      "zh-Hant": {
+        "title": "門鏈留一節",
+        "poem": "門開一線，手還握著自己的門把。",
+        "reflection": "你可以關心一個人，也決定自己能接受到哪裡。",
+        "action": "把一條界線寫成具體句子，像「我需要暫停，晚一點再談」。"
+      },
+      "en": {
+        "title": "Keep Hold of the Handle",
+        "poem": "The door opens a little. Your hand stays on your own handle.",
+        "reflection": "You can care about someone and choose where your limits are.",
+        "action": "Draft one boundary you can say plainly, such as “I need a pause. Let’s talk later.”"
+      }
+    },
+    {
+      "id": "small-invite",
+      "mood": "action",
+      "topic": "love",
+      "zh-Hant": {
+        "title": "留一張便條",
+        "poem": "桌上留一張便條，只寫你想見面。",
+        "reflection": "真誠的小邀請可以很簡單。",
+        "action": "寫一個想一起做的小活動，加一句「你也可以改天」。"
+      },
+      "en": {
+        "title": "A Small Invitation",
+        "poem": "Leave a note on the table. Say only that you would like to meet.",
+        "reflection": "A sincere invitation can stay simple.",
+        "action": "Draft an invitation to one small activity and leave room for another day."
+      }
+    },
+    {
+      "id": "thread-ends",
+      "mood": "action",
+      "topic": "love",
+      "zh-Hant": {
+        "title": "找到兩個線頭",
+        "poem": "兩股線各有線頭，慢拉才不打結。",
+        "reflection": "回顧一次相處，找出哪些是自己的需要，哪些需要對方一起談。",
+        "action": "選一件小摩擦，寫出你能調整的一點與想詢問對方的一點。"
+      },
+      "en": {
+        "title": "Find Both Ends",
+        "poem": "Each strand has an end. Pull slowly and the threads stay loose.",
+        "reflection": "Try separating what you need from what you want to work out together.",
+        "action": "Pick a small friction. Name one thing you can adjust and one question to ask."
+      }
+    },
+    {
+      "id": "mirror-water",
+      "mood": "perspective",
+      "topic": "love",
+      "zh-Hant": {
+        "title": "水面未平",
+        "poem": "水面還在晃，倒影還沒站穩。",
+        "reflection": "當下的感受值得照顧，也可以等資訊多一點再下結論。",
+        "action": "把最擔心的解讀寫成問句，再加上一種中性的可能。"
+      },
+      "en": {
+        "title": "Water Still Moving",
+        "poem": "Water keeps moving. The reflection has yet to settle.",
+        "reflection": "Your feelings deserve care. Leave conclusions open while you learn more.",
+        "action": "Turn your worry into a question, then add one neutral explanation."
+      }
+    },
+    {
+      "id": "two-windows",
+      "mood": "perspective",
+      "topic": "love",
+      "zh-Hant": {
+        "title": "兩扇窗",
+        "poem": "同一場雨，兩扇窗各聽見一種聲音。",
+        "reflection": "你可以承認感受，同時替另一個人的觀點留位置。",
+        "action": "寫下你看到的事，再寫一個願意請對方說明的問題。"
+      },
+      "en": {
+        "title": "Two Windows",
+        "poem": "The same rain sounds different at two windows.",
+        "reflection": "You can honor your feelings and leave room for another perspective.",
+        "action": "Note what you saw and draft one question about how the other person saw it."
+      }
+    },
+    {
+      "id": "spare-thread",
+      "mood": "perspective",
+      "topic": "love",
+      "zh-Hant": {
+        "title": "另一卷線",
+        "poem": "補好的衣裳，還可換一個穿法。",
+        "reflection": "關係中重複的摩擦，有時要一起換一種相處方式。",
+        "action": "挑一件常卡住的小事，寫下一種雙方都能試的替代做法。"
+      },
+      "en": {
+        "title": "Another Spool",
+        "poem": "A mended coat can still be worn a different way.",
+        "reflection": "A recurring source of friction may benefit from a different routine together.",
+        "action": "Name one repeated friction and one alternative both people could try."
+      }
+    },
+    {
+      "id": "new-meaning",
+      "mood": "perspective",
+      "topic": "love",
+      "zh-Hant": {
+        "title": "字寫在紙背",
+        "poem": "一句話翻到紙背，還能問它真正的意思。",
+        "reflection": "與其猜一句話的含義，可以先問當事人。",
+        "action": "挑一句讓你在意的話，改寫為「你說＿＿時，是指什麼呢？」"
+      },
+      "en": {
+        "title": "Words on the Back",
+        "poem": "Turn the page over and there is room to ask what the words mean.",
+        "reflection": "Wondering about someone’s meaning can become a question you can ask.",
+        "action": "Turn one comment into “When you said ___, what did you mean?”"
+      }
+    },
+    {
+      "id": "own-shore",
+      "mood": "perspective",
+      "topic": "love",
+      "zh-Hant": {
+        "title": "先看自己的岸",
+        "poem": "船還在河中央，腳下這岸還是你的。",
+        "reflection": "即使對方的答案屬於他們，你仍有自己的選擇和界線。",
+        "action": "寫下一件無論對方怎麼回應，你都希望為自己做的事。"
+      },
+      "en": {
+        "title": "Your Side of the River",
+        "poem": "The boat is midstream. The bank beneath your feet is still yours.",
+        "reflection": "The other person owns their answer. You still have choices and boundaries.",
+        "action": "Name one thing you want to do for yourself regardless of their response."
+      }
+    },
+    {
+      "id": "closed-notebook",
+      "mood": "calm",
+      "topic": "work",
+      "zh-Hant": {
+        "title": "合起筆記",
+        "poem": "書合起來，桌上還有光。",
+        "reflection": "暫時收尾能讓明天的起點更清楚。",
+        "action": "留一張便條給明天，寫下回來後要做的第一步。"
+      },
+      "en": {
+        "title": "Close the Notebook",
+        "poem": "The book closes. Light still falls on the desk.",
+        "reflection": "A deliberate stop can give tomorrow a clearer beginning.",
+        "action": "Leave a note with the first thing to do when you return."
+      }
+    },
+    {
+      "id": "quiet-margin",
+      "mood": "calm",
+      "topic": "work",
+      "zh-Hant": {
+        "title": "課本的邊界",
+        "poem": "題目寫滿一頁，頁邊還有空。",
+        "reflection": "你可以先縮小範圍，留點心力給最重要的部分。",
+        "action": "把任務分成「今天要做」和「可以後做」，各放一項。"
+      },
+      "en": {
+        "title": "The Margin",
+        "poem": "The problem fills the page. The margin is still open.",
+        "reflection": "Narrow the scope so you have energy for what matters most.",
+        "action": "Place one item under “today” and one under “later.”"
+      }
+    },
+    {
+      "id": "bell-break",
+      "mood": "calm",
+      "topic": "work",
+      "zh-Hant": {
+        "title": "鈴聲過後",
+        "poem": "鐘聲落下，走廊還給你一段安靜。",
+        "reflection": "一段工作告一段落後，可以先清點進展再開始下一段。",
+        "action": "寫下一句「這一段已經完成＿＿」。"
+      },
+      "en": {
+        "title": "After the Bell",
+        "poem": "The bell fades and the hallway gives you a stretch of quiet.",
+        "reflection": "After a block of work, pause long enough to notice what moved.",
+        "action": "Finish the sentence “In that stretch, I completed ___.”"
+      }
+    },
+    {
+      "id": "desk-space",
+      "mood": "calm",
+      "topic": "work",
+      "zh-Hant": {
+        "title": "讓出書桌",
+        "poem": "書桌空一掌，手就有了落點。",
+        "reflection": "清掉一個干擾，下一個步驟會容易看清。",
+        "action": "關掉一個用不到的分頁，將最重要的資料放在眼前。"
+      },
+      "en": {
+        "title": "Room on the Desk",
+        "poem": "Clear a handspan and your hands have somewhere to land.",
+        "reflection": "Removing one distraction can make the next step easier to see.",
+        "action": "Close one unused tab and bring the most relevant material forward."
+      }
+    },
+    {
+      "id": "draft-stamp",
+      "mood": "action",
+      "topic": "work",
+      "zh-Hant": {
+        "title": "蓋上草稿章",
+        "poem": "印泥一碰，紙上先留得一個印。",
+        "reflection": "把想法標成草稿，較容易開始，也方便日後修改。",
+        "action": "花五分鐘寫一個不完整的大綱，只填三個要點。"
+      },
+      "en": {
+        "title": "Stamp It Draft",
+        "poem": "The ink pad touches paper and leaves an early mark.",
+        "reflection": "Call your idea a draft so it is easier to start and easy to revise.",
+        "action": "Spend five minutes on a rough outline with three points."
+      }
+    },
+    {
+      "id": "chalk-line",
+      "mood": "action",
+      "topic": "work",
+      "zh-Hant": {
+        "title": "先畫一條線",
+        "poem": "黑板長得很，粉筆只走這一行。",
+        "reflection": "先練最讓你卡住的一個步驟，才能知道要問什麼。",
+        "action": "用五分鐘重做一道題的第一步，標出不確定的位置。"
+      },
+      "en": {
+        "title": "One Chalk Line",
+        "poem": "The board is long. The chalk travels only one line.",
+        "reflection": "Practice the step that trips you up and you will know what to ask.",
+        "action": "Repeat the first step of one problem and mark where you become unsure."
+      }
+    },
+    {
+      "id": "envelope-work",
+      "mood": "action",
+      "topic": "work",
+      "zh-Hant": {
+        "title": "投一封信",
+        "poem": "信封封好之前，先看地址寫對了沒。",
+        "reflection": "投出申請或提案前，可以先對照需求，少做無關的準備。",
+        "action": "找一份你在意的職缺或作業要求，圈出一條必要條件。"
+      },
+      "en": {
+        "title": "Check the Address",
+        "poem": "Before sealing the envelope, check where it needs to go.",
+        "reflection": "Look at the actual requirement before investing more effort in an application or proposal.",
+        "action": "Open a job listing or assignment and underline one essential requirement."
+      }
+    },
+    {
+      "id": "meeting-chair",
+      "mood": "action",
+      "topic": "work",
+      "zh-Hant": {
+        "title": "把椅子拉近",
+        "poem": "會議桌很長，你可以先把椅子拉近。",
+        "reflection": "找一個能提供資訊的人，準備一句容易回答的問題。",
+        "action": "寫一個可以在短訊裡問清楚的問題，先存草稿。"
+      },
+      "en": {
+        "title": "Pull Up a Chair",
+        "poem": "The table is long. Begin by moving your chair a little closer.",
+        "reflection": "Find someone who knows more and make the question easy to answer.",
+        "action": "Draft one short message asking for a specific detail."
+      }
+    },
+    {
+      "id": "project-flag",
+      "mood": "action",
+      "topic": "work",
+      "zh-Hant": {
+        "title": "插一面旗",
+        "poem": "地圖還沒畫完，旗先插在第一站。",
+        "reflection": "清楚的小里程碑讓學習或工作更容易重新接續。",
+        "action": "為下一段工作寫一句完成標準，例如「整理好三份資料」。"
+      },
+      "en": {
+        "title": "Plant a Small Flag",
+        "poem": "Before the map is finished, put a flag at the first stop.",
+        "reflection": "A clear milestone makes work easier to resume.",
+        "action": "Write one finish line for your next work session, such as sorting three documents."
+      }
+    },
+    {
+      "id": "wrong-answer",
+      "mood": "perspective",
+      "topic": "work",
+      "zh-Hant": {
+        "title": "錯題的箭頭",
+        "poem": "紅筆畫出一支箭，指向還能學的地方。",
+        "reflection": "一次錯誤可以幫你縮小接下來的練習範圍。",
+        "action": "回看一個錯誤，分類為看錯題、缺知識或步驟不熟。"
+      },
+      "en": {
+        "title": "The Arrow in the Margin",
+        "poem": "The red mark points to a place where you can still learn.",
+        "reflection": "A mistake can narrow down what you need to practice next.",
+        "action": "Review one error and sort it into misreading, missing knowledge, or an unfamiliar step."
+      }
+    },
+    {
+      "id": "far-desk",
+      "mood": "perspective",
+      "topic": "work",
+      "zh-Hant": {
+        "title": "換張桌試試",
+        "poem": "換到窗邊的桌，紙上的字忽然亮些。",
+        "reflection": "卡關有時與環境或工具有關，可以換一個條件試。",
+        "action": "選一個可調整的條件，下次只改它一項。"
+      },
+      "en": {
+        "title": "Try Another Desk",
+        "poem": "At the window desk, the words look a little brighter.",
+        "reflection": "The environment or tool may be part of the difficulty. Test one change.",
+        "action": "Choose a condition you can adjust and change only that one next time."
+      }
+    },
+    {
+      "id": "job-door",
+      "mood": "perspective",
+      "topic": "work",
+      "zh-Hant": {
+        "title": "兩張門牌",
+        "poem": "一張寫現職，一張還空著，兩張都可仔細看。",
+        "reflection": "在考慮換工作時，可以先比較你重視的條件。",
+        "action": "列兩個工作條件，例如時間和學習，寫下各自的已知與未知。"
+      },
+      "en": {
+        "title": "Two Nameplates",
+        "poem": "One names your current job. The other is blank. Read both carefully.",
+        "reflection": "When considering a change, start with what matters to you in a job.",
+        "action": "List two factors, such as hours and learning. Note what you know and what is still unknown."
+      }
+    },
+    {
+      "id": "ruler-end",
+      "mood": "perspective",
+      "topic": "work",
+      "zh-Hant": {
+        "title": "尺從零量",
+        "poem": "尺從零開始，旁邊那把尺不必拿來比。",
+        "reflection": "進度可以拿自己的起點作參考。",
+        "action": "找出一份早期的作業或作品，寫下一項現在做得更順的地方。"
+      },
+      "en": {
+        "title": "Start at Zero",
+        "poem": "Measure from your own zero mark. Leave the other ruler on the desk.",
+        "reflection": "Your own starting point is a useful reference for progress.",
+        "action": "Look at an earlier piece of work and name one thing you now do more easily."
+      }
+    },
+    {
+      "id": "another-method",
+      "mood": "perspective",
+      "topic": "work",
+      "zh-Hant": {
+        "title": "走廊另一頭",
+        "poem": "原來這間教室，走廊兩頭都能到。",
+        "reflection": "遇到同一個目標，可以換一種學習或協作方法。",
+        "action": "替卡住的內容選一個新方法，像口頭解釋、畫圖或請人示範。"
+      },
+      "en": {
+        "title": "The Other End of the Hall",
+        "poem": "Both ends of the corridor lead to the same room.",
+        "reflection": "The same goal may be reached with another way of learning or working.",
+        "action": "Try explaining a difficult idea aloud, drawing it, or asking someone to demonstrate it."
+      }
+    },
+    {
+      "id": "open-gate",
+      "mood": "calm",
+      "topic": "people",
+      "zh-Hant": {
+        "title": "小門開著",
+        "poem": "院門開一線，先讓風進來。",
+        "reflection": "一段緊張的關係可以先用低壓力的方式接觸。",
+        "action": "想一個輕鬆的開場，暫時把困難的話留到合適的時候。"
+      },
+      "en": {
+        "title": "The Gate Ajar",
+        "poem": "The courtyard gate opens just enough for a breeze.",
+        "reflection": "A low-pressure moment can be a gentler start to a difficult relationship.",
+        "action": "Think of an easy opening and leave the harder topic for a suitable moment."
+      }
+    },
+    {
+      "id": "fewer-echoes",
+      "mood": "calm",
+      "topic": "people",
+      "zh-Hant": {
+        "title": "巷口少一聲",
+        "poem": "回聲在巷子來去，你可以先停在巷口。",
+        "reflection": "群體裡的聲音太多時，退出片刻能幫你聽清自己的意見。",
+        "action": "離開一個吵雜的討論兩分鐘，寫下你最想保留的一點。"
+      },
+      "en": {
+        "title": "Fewer Echoes",
+        "poem": "Echoes travel down the alley. You can pause at its mouth.",
+        "reflection": "A pause from a noisy group can help you hear your own view.",
+        "action": "Take two minutes away from a discussion and note the one point you want to keep."
+      }
+    },
+    {
+      "id": "enough-chairs",
+      "mood": "calm",
+      "topic": "people",
+      "zh-Hant": {
+        "title": "椅子各安",
+        "poem": "桌旁各有一張椅，誰也不用擠著坐。",
+        "reflection": "友善與界線可以同時存在。",
+        "action": "寫一句溫和拒絕的話，保留你願意提供的選擇。"
+      },
+      "en": {
+        "title": "A Chair for Each",
+        "poem": "Everyone has a chair at the table. No one needs to squeeze in.",
+        "reflection": "You can be kind while keeping a boundary.",
+        "action": "Draft a kind refusal and include any alternative you are willing to offer."
+      }
+    },
+    {
+      "id": "neighbor-light",
+      "mood": "calm",
+      "topic": "people",
+      "zh-Hant": {
+        "title": "鄰窗一燈",
+        "poem": "隔壁窗一盞燈，街上沒那麼暗。",
+        "reflection": "有時一個安全的小聯繫，已足夠讓今天不那麼孤單。",
+        "action": "挑一個信任的人，寫一則簡短問候。"
+      },
+      "en": {
+        "title": "A Neighbor’s Light",
+        "poem": "One lit window makes the street feel less dark.",
+        "reflection": "One small, safe connection can make today feel less lonely.",
+        "action": "Choose someone you trust and draft a brief hello."
+      }
+    },
+    {
+      "id": "shared-cart",
+      "mood": "action",
+      "topic": "people",
+      "zh-Hant": {
+        "title": "車輪一起推",
+        "poem": "一人扶住車把，另一人就能推輪。",
+        "reflection": "具體的請求比希望別人自行看見更容易合作。",
+        "action": "用一句話說明需要什麼幫忙、何時需要。"
+      },
+      "en": {
+        "title": "Push the Cart Together",
+        "poem": "One person steadies the handle. The other can push the wheel.",
+        "reflection": "A clear request makes cooperation easier.",
+        "action": "Write one sentence saying what help you need and when."
+      }
+    },
+    {
+      "id": "return-thread",
+      "mood": "action",
+      "topic": "people",
+      "zh-Hant": {
+        "title": "把話接回來",
+        "poem": "掉下的線，不妨從上一個結接起。",
+        "reflection": "想修補誤會，可以從承認你理解到哪裡開始。",
+        "action": "寫下「我的理解是＿＿，如果有漏掉，想聽你補充」。"
+      },
+      "en": {
+        "title": "Pick Up the Thread",
+        "poem": "When the thread falls, begin again at the last knot.",
+        "reflection": "To repair a misunderstanding, start by showing where your understanding ends.",
+        "action": "Draft “I understood it as ___. I’d like to hear what I might have missed.”"
+      }
+    },
+    {
+      "id": "small-thanks",
+      "mood": "action",
+      "topic": "people",
+      "zh-Hant": {
+        "title": "還一盞燈",
+        "poem": "借來的燈照過路，還時記得說亮在哪。",
+        "reflection": "具體的謝意能讓人知道自己的幫忙有何影響。",
+        "action": "給一個曾幫忙的人寫一句話，說清楚他的哪個動作有用。"
+      },
+      "en": {
+        "title": "Return the Lamp",
+        "poem": "The borrowed lamp lit the road. Say where it helped when you return it.",
+        "reflection": "Specific thanks shows someone the difference their help made.",
+        "action": "Write one sentence thanking someone for a particular thing they did."
+      }
+    },
+    {
+      "id": "clear-table",
+      "mood": "action",
+      "topic": "people",
+      "zh-Hant": {
+        "title": "把桌面清開",
+        "poem": "先移開桌上的杯，才有地方放問題。",
+        "reflection": "在討論前先說清共同目標，有助於讓對話聚焦。",
+        "action": "寫一句「我們目前都希望＿＿」，帶著它去討論。"
+      },
+      "en": {
+        "title": "Clear the Table",
+        "poem": "Move the cups so the question has somewhere to sit.",
+        "reflection": "Stating a shared goal can give a difficult discussion a place to start.",
+        "action": "Write “What we both want right now is ___” and bring it to the discussion."
+      }
+    },
+    {
+      "id": "offer-two-times",
+      "mood": "action",
+      "topic": "people",
+      "zh-Hant": {
+        "title": "留兩個鐘點",
+        "poem": "鐘有兩個時刻可約，話不必卡在今天。",
+        "reflection": "安排對話時提供選項，彼此更容易確認。",
+        "action": "提出兩個方便的時間，也留一句讓對方建議其他時間。"
+      },
+      "en": {
+        "title": "Offer Two Times",
+        "poem": "The clock has another hour. This conversation need not fit into today.",
+        "reflection": "A couple of options makes it easier to arrange a conversation.",
+        "action": "Offer two times and invite the other person to suggest an alternative."
+      }
+    },
+    {
+      "id": "street-corner",
+      "mood": "perspective",
+      "topic": "people",
+      "zh-Hant": {
+        "title": "街角另一面",
+        "poem": "走到街角另一面，門牌還是同一個。",
+        "reflection": "同一件事可能由不同資訊造成不同看法。",
+        "action": "寫出一項你知道、但對方可能不知道的事。"
+      },
+      "en": {
+        "title": "The Other Side of the Corner",
+        "poem": "From the far side of the corner, the address is the same.",
+        "reflection": "People can see the same event differently when they have different information.",
+        "action": "Name one detail you know that the other person may not have."
+      }
+    },
+    {
+      "id": "borrowed-shoes",
+      "mood": "perspective",
+      "topic": "people",
+      "zh-Hant": {
+        "title": "站到對面",
+        "poem": "同一條街，鞋站的位置不同。",
+        "reflection": "想理解別人的選擇時，可以先問他當時看見了哪些選項。",
+        "action": "準備一句不帶指責的提問，例如「你那時考慮的是什麼？」"
+      },
+      "en": {
+        "title": "Stand Across the Street",
+        "poem": "The street is the same. Your shoes are in a different place.",
+        "reflection": "Ask what choices the other person saw before judging the one they made.",
+        "action": "Draft a neutral question, such as “What were you weighing at the time?”"
+      }
+    },
+    {
+      "id": "chair-change",
+      "mood": "perspective",
+      "topic": "people",
+      "zh-Hant": {
+        "title": "換個座位",
+        "poem": "桌沒有挪動，座位換了就看見出口。",
+        "reflection": "對話方式也許比談話內容更容易先調整。",
+        "action": "想一個更合適的方式談這件事，例如短訊、私下或另約時間。"
+      },
+      "en": {
+        "title": "Change Seats",
+        "poem": "The table stays put. From another seat, you can see the door.",
+        "reflection": "Sometimes the setting is the easiest part of a conversation to change.",
+        "action": "Choose a more suitable way to talk, such as a private message or another time."
+      }
+    },
+    {
+      "id": "not-the-whole",
+      "mood": "perspective",
+      "topic": "people",
+      "zh-Hant": {
+        "title": "照片外還有街",
+        "poem": "相框收進一個時刻，外頭還有一條街。",
+        "reflection": "一次互動能提供線索，也值得放回更長的相處脈絡。",
+        "action": "回想一次與這次不同的互動，寫下兩次差在哪。"
+      },
+      "en": {
+        "title": "Beyond the Frame",
+        "poem": "A frame holds one moment. There is a whole street outside it.",
+        "reflection": "One interaction is a clue. Place it alongside what you have seen over time.",
+        "action": "Recall a different interaction and identify one thing that made it different."
+      }
+    },
+    {
+      "id": "two-threads",
+      "mood": "perspective",
+      "topic": "people",
+      "zh-Hant": {
+        "title": "分開兩條線",
+        "poem": "兩條線同落一桌，仍是兩條線。",
+        "reflection": "團體裡的分歧可以拆成是非、偏好和做法。",
+        "action": "把一個爭論拆成「我們同意什麼」和「我們在怎麼做上不同」。"
+      },
+      "en": {
+        "title": "Separate the Threads",
+        "poem": "Two threads fall on the same table. They are still two threads.",
+        "reflection": "A disagreement can contain shared facts and different preferences about what to do.",
+        "action": "Write down what you agree on and where your approaches diverge."
+      }
+    },
+    {
+      "id": "coins-on-tray",
+      "mood": "calm",
+      "topic": "finance",
+      "zh-Hant": {
+        "title": "硬幣歸盤",
+        "poem": "零錢先放在盤上，一枚枚看得見。",
+        "reflection": "面對數字有壓力時，先只看你能確認的部分。",
+        "action": "找一筆最近支出，單純記下金額和用途。"
+      },
+      "en": {
+        "title": "Coins on a Tray",
+        "poem": "Put the loose coins on a tray where you can see each one.",
+        "reflection": "If the numbers feel heavy, start with one you can confirm.",
+        "action": "Find one recent expense and record what it cost and what it was for."
+      }
+    },
+    {
+      "id": "closed-market",
+      "mood": "calm",
+      "topic": "finance",
+      "zh-Hant": {
+        "title": "一刻不看盤",
+        "poem": "市聲還在街上，窗可以先關一會。",
+        "reflection": "暫停反覆查看資訊，可以把注意力帶回你的原始問題。",
+        "action": "先擱下行情頁五分鐘，寫下你原本想確認的資訊。"
+      },
+      "en": {
+        "title": "Close the Market Window",
+        "poem": "The market keeps talking. Your window can close for a while.",
+        "reflection": "A pause in checking can bring you back to your actual question.",
+        "action": "Step away from the price feed for five minutes and write down what you meant to check."
+      }
+    },
+    {
+      "id": "spare-pocket",
+      "mood": "calm",
+      "topic": "finance",
+      "zh-Hant": {
+        "title": "留一個口袋",
+        "poem": "另一個口袋先空著，路上還可放東西。",
+        "reflection": "把固定支出和有彈性的支出分開，較容易看清能調整的地方。",
+        "action": "寫一筆固定開銷、一筆可變開銷，暫時只記錄。"
+      },
+      "en": {
+        "title": "Leave a Pocket Free",
+        "poem": "Keep one pocket empty for what you find along the way.",
+        "reflection": "Separate fixed and flexible expenses to see where you have room.",
+        "action": "Write down one fixed expense and one variable one. For now, just record them."
+      }
+    },
+    {
+      "id": "price-tag",
+      "mood": "calm",
+      "topic": "finance",
+      "zh-Hant": {
+        "title": "標籤先不摘",
+        "poem": "價牌留在原位，買不買可以再想。",
+        "reflection": "給自己一段冷靜時間，能分出真正的需要和一時著急。",
+        "action": "把一項還沒決定的非必要支出放到待想清單，明天再看。"
+      },
+      "en": {
+        "title": "Leave the Tag On",
+        "poem": "The price tag can stay where it is. There is time to think.",
+        "reflection": "A pause can separate a need from a moment of urgency.",
+        "action": "Put one undecided purchase on a list to reconsider tomorrow."
+      }
+    },
+    {
+      "id": "three-receipts",
+      "mood": "action",
+      "topic": "finance",
+      "zh-Hant": {
+        "title": "三張收據",
+        "poem": "收據摺起來很小，攤開就有線索。",
+        "reflection": "小樣本就能幫你看出一種消費習慣。",
+        "action": "找三筆最近支出，為每筆標記用途和是否常發生。"
+      },
+      "en": {
+        "title": "Three Receipts",
+        "poem": "A receipt folds up small. Open it for a clue.",
+        "reflection": "A few examples can reveal one spending pattern.",
+        "action": "Find three recent expenses and mark their purpose and whether they recur."
+      }
+    },
+    {
+      "id": "count-the-jars",
+      "mood": "action",
+      "topic": "finance",
+      "zh-Hant": {
+        "title": "先數三個罐",
+        "poem": "桌上三個罐子，先貼上看得懂的名字。",
+        "reflection": "分類要能幫你做決定，少一點也沒關係。",
+        "action": "為本週開銷選三個分類，將剛才一筆支出放進去。"
+      },
+      "en": {
+        "title": "Label the Jars",
+        "poem": "Give three jars names you can read at a glance.",
+        "reflection": "Categories are there to help you make sense of expenses. A few are enough.",
+        "action": "Choose three spending categories for the week and place one recent expense in one."
+      }
+    },
+    {
+      "id": "calendar-mark",
+      "mood": "action",
+      "topic": "finance",
+      "zh-Hant": {
+        "title": "日曆上的圈",
+        "poem": "帳單還沒來，日曆先畫一圈。",
+        "reflection": "確認固定日期可以減少不必要的意外。",
+        "action": "找一項下次要繳的帳單，記下日期和你的下一步。"
+      },
+      "en": {
+        "title": "Circle the Date",
+        "poem": "Before the bill arrives, put a circle on the calendar.",
+        "reflection": "Knowing a due date can avoid a preventable surprise.",
+        "action": "Find one upcoming bill and note its due date and your next step."
+      }
+    },
+    {
+      "id": "questions-first",
+      "mood": "action",
+      "topic": "finance",
+      "zh-Hant": {
+        "title": "先問一項費用",
+        "poem": "長長的帳單，先圈出一行看不懂的。",
+        "reflection": "釐清一項費用，比一口氣做整份預算更容易開始。",
+        "action": "找一項不清楚的收費，寫下你想查的問題。"
+      },
+      "en": {
+        "title": "One Fee at a Time",
+        "poem": "On a long statement, circle one unfamiliar line.",
+        "reflection": "Clarifying one fee is a manageable way to start.",
+        "action": "Find one charge you do not recognize and write the question you want answered."
+      }
+    },
+    {
+      "id": "wallet-divider",
+      "mood": "action",
+      "topic": "finance",
+      "zh-Hant": {
+        "title": "錢包夾一張紙",
+        "poem": "皮夾裡多一張紙，寫著這週想保留的額度。",
+        "reflection": "先看資源怎麼分配，會更清楚哪一件事該優先。",
+        "action": "列一項本週必要開銷和一項可推遲的開銷。"
+      },
+      "en": {
+        "title": "A Note in the Wallet",
+        "poem": "A slip in the wallet names what you want to set aside.",
+        "reflection": "Seeing how resources are allocated can clarify your priorities.",
+        "action": "List one essential expense this week and one you could postpone."
+      }
+    },
+    {
+      "id": "two-totals",
+      "mood": "perspective",
+      "topic": "finance",
+      "zh-Hant": {
+        "title": "兩條小計",
+        "poem": "同一張帳單，眼睛也能先看分項。",
+        "reflection": "總額有時會遮住造成差異的那一項。",
+        "action": "選一筆開銷，把一次性成本和可能重複的成本分開。"
+      },
+      "en": {
+        "title": "Two Subtotals",
+        "poem": "On the same bill, your eyes can begin with the line items.",
+        "reflection": "A total can hide the one item making the difference.",
+        "action": "Pick an expense and separate the one-time cost from any recurring cost."
+      }
+    },
+    {
+      "id": "compare-label",
+      "mood": "perspective",
+      "topic": "finance",
+      "zh-Hant": {
+        "title": "標價的背面",
+        "poem": "把價牌翻過來，再看使用的日子。",
+        "reflection": "買價只是條件之一，還可想想使用頻率與維護。",
+        "action": "比較兩個選項時，寫出各自預估會用多久。"
+      },
+      "en": {
+        "title": "The Back of the Tag",
+        "poem": "Turn over the tag and imagine the days you would use it.",
+        "reflection": "Upfront price is one factor. Consider use and upkeep too.",
+        "action": "For two options, estimate how long you would use each one."
+      }
+    },
+    {
+      "id": "separate-weather",
+      "mood": "perspective",
+      "topic": "finance",
+      "zh-Hant": {
+        "title": "天氣與路況",
+        "poem": "山上天氣在變，自己的行程也能再看。",
+        "reflection": "把外在波動和自己能控制的現金需求分開考慮。",
+        "action": "畫兩欄「我能確認的需求」與「我無法預知的變化」，各寫一項。"
+      },
+      "en": {
+        "title": "Weather and Road",
+        "poem": "The weather is changing. You can still review your route.",
+        "reflection": "Separate external volatility from the cash needs you can actually identify.",
+        "action": "Write one item under “a need I can confirm” and one under “a change I cannot predict.”"
+      }
+    },
+    {
+      "id": "larger-look",
+      "mood": "perspective",
+      "topic": "finance",
+      "zh-Hant": {
+        "title": "離紙遠一點",
+        "poem": "把帳本挪遠，先前看不到的線才連起來。",
+        "reflection": "同一筆開銷放到較長時間看，可能更容易理解它的重要性。",
+        "action": "選一個月內重複出現的分類，記下它滿足的是哪個需要。"
+      },
+      "en": {
+        "title": "Step Back from the Ledger",
+        "poem": "Move the ledger farther away and the lines begin to connect.",
+        "reflection": "A longer view can reveal what an expense is doing for you.",
+        "action": "Pick a category that recurs in a month and name the need it serves."
+      }
+    },
+    {
+      "id": "warm-rim",
+      "mood": "calm",
+      "topic": "wellbeing",
+      "zh-Hant": {
+        "title": "杯沿有暖",
+        "poem": "掌心慢慢回暖，窗外仍是冬天。",
+        "reflection": "短暫的舒服也算一點照顧，值得留給自己。",
+        "action": "選一個讓身體比較舒服的小動作，做兩分鐘就好。"
+      },
+      "en": {
+        "title": "A Warm Cup",
+        "poem": "Your palms warm slowly. Outside, it is still winter.",
+        "reflection": "A small moment of comfort counts as care. Give yourself a little room for it.",
+        "action": "Choose one small thing that feels physically comfortable and give it two minutes."
+      }
+    },
+    {
+      "id": "lower-the-bag",
+      "mood": "calm",
+      "topic": "wellbeing",
+      "zh-Hant": {
+        "title": "把袋子放下",
+        "poem": "手指鬆開提把，袋子還站得住。",
+        "reflection": "暫時少做一件事，可以把心力留給當下。",
+        "action": "寫出一件今天可以延後的小事，把它移出當前清單。"
+      },
+      "en": {
+        "title": "Set Down the Bag",
+        "poem": "Your hand lets go. The bag can stand on its own.",
+        "reflection": "Putting one thing down for now leaves energy for the present.",
+        "action": "Name one small task you can postpone and move it out of your immediate list."
+      }
+    },
+    {
+      "id": "eye-on-tree",
+      "mood": "calm",
+      "topic": "wellbeing",
+      "zh-Hant": {
+        "title": "眼睛看一棵樹",
+        "poem": "從字裡抬起眼，窗外還有樹。",
+        "reflection": "短暫把注意力移到與工作無關的地方，可以給自己一段喘息。",
+        "action": "抬眼看向遠處，留意一種顏色和一個輪廓。"
+      },
+      "en": {
+        "title": "Look at a Tree",
+        "poem": "Lift your eyes from the words. A tree is still outside.",
+        "reflection": "A brief shift away from work can give you a moment to breathe.",
+        "action": "Look at something in the distance. Notice one color and one outline."
+      }
+    },
+    {
+      "id": "small-bench",
+      "mood": "calm",
+      "topic": "wellbeing",
+      "zh-Hant": {
+        "title": "石凳還空著",
+        "poem": "路邊石凳留一角，今天也可以坐。",
+        "reflection": "休息可以是行程的一部分。",
+        "action": "在今天挑一段五分鐘的空檔，把它留給自己休息。"
+      },
+      "en": {
+        "title": "The Empty Bench",
+        "poem": "A corner of the stone bench is free. You can sit today.",
+        "reflection": "Rest can be part of the day you plan.",
+        "action": "Choose a five-minute gap today and keep it for a break."
+      }
+    },
+    {
+      "id": "water-marker",
+      "mood": "action",
+      "topic": "wellbeing",
+      "zh-Hant": {
+        "title": "畫一個停點",
+        "poem": "走到下個路牌，就可以喝口水。",
+        "reflection": "替工作或學習設一個小停點，會比較容易記得照顧自己。",
+        "action": "寫下你下一段專注的結束點，到了就起身或休息一下。"
+      },
+      "en": {
+        "title": "Mark a Stopping Point",
+        "poem": "At the next signpost, there is time for a sip of water.",
+        "reflection": "A small stopping point can remind you to take care of yourself while focused.",
+        "action": "Name where your next stretch of work will end and pause when you reach it."
+      }
+    },
+    {
+      "id": "phone-sunset",
+      "mood": "action",
+      "topic": "wellbeing",
+      "zh-Hant": {
+        "title": "讓螢幕先下山",
+        "poem": "螢幕的光收起來，屋裡還有燈。",
+        "reflection": "你可以替忙碌的一天安排一個容易辨認的收尾。",
+        "action": "選一個晚上能暫停通知的時段，設定成行事曆提醒。"
+      },
+      "en": {
+        "title": "Let the Screen Set",
+        "poem": "Put the screen’s light away. The room still has a lamp.",
+        "reflection": "Give a busy day an ending you can recognize.",
+        "action": "Choose a time to pause notifications tonight and put it on your calendar."
+      }
+    },
+    {
+      "id": "one-friendly-message",
+      "mood": "action",
+      "topic": "wellbeing",
+      "zh-Hant": {
+        "title": "電線通一盞燈",
+        "poem": "一條細線，就夠連起一盞燈。",
+        "reflection": "照顧自己也可以包括一次簡短的求助。",
+        "action": "寫一句「我今天有點累，你有空陪我聊幾分鐘嗎？」"
+      },
+      "en": {
+        "title": "One Wire to a Lamp",
+        "poem": "One thin wire is enough to connect a lamp.",
+        "reflection": "Taking care of yourself can include a small request for company.",
+        "action": "Draft “I’m having a tiring day. Do you have a few minutes to chat?”"
+      }
+    },
+    {
+      "id": "easy-shoes",
+      "mood": "action",
+      "topic": "wellbeing",
+      "zh-Hant": {
+        "title": "把鞋放門邊",
+        "poem": "鞋先放在門邊，明早便少找一回。",
+        "reflection": "未來的自己會用得上你今天減少的一點摩擦。",
+        "action": "把明天一件常用的東西放到出門就能看見的位置。"
+      },
+      "en": {
+        "title": "Shoes by the Door",
+        "poem": "Leave the shoes by the door and save yourself a search tomorrow.",
+        "reflection": "A small bit of preparation can make tomorrow easier.",
+        "action": "Put one thing you regularly need tomorrow somewhere easy to see."
+      }
+    },
+    {
+      "id": "kind-note",
+      "mood": "action",
+      "topic": "wellbeing",
+      "zh-Hant": {
+        "title": "寫給晚一點的你",
+        "poem": "紙留在桌上，晚一點還能看見。",
+        "reflection": "忙完後很容易忘記自己已經付出的力氣。",
+        "action": "留一張短便條給今晚的自己，肯定今天做過的一件小事。"
+      },
+      "en": {
+        "title": "A Note for Later You",
+        "poem": "The paper stays on the desk. You can see it later.",
+        "reflection": "A busy day makes it easy to forget what you have already done.",
+        "action": "Leave tonight’s you a note that recognizes one small effort you made today."
+      }
+    },
+    {
+      "id": "weather-not-home",
+      "mood": "perspective",
+      "topic": "wellbeing",
+      "zh-Hant": {
+        "title": "天氣會過門",
+        "poem": "雲經過屋頂，屋頂還留在這裡。",
+        "reflection": "感受可以變化。先給它名字，再想想自己現在需要什麼。",
+        "action": "寫下「我現在感到＿＿」和「我當下需要＿＿」，各填一項。"
+      },
+      "en": {
+        "title": "Clouds Pass Over",
+        "poem": "Clouds move over the roof. The roof stays.",
+        "reflection": "Feelings can change. Name what is here, then consider what you need now.",
+        "action": "Complete “I feel ___ right now” and “What I need right now is ___.”"
+      }
+    },
+    {
+      "id": "kind-mirror",
+      "mood": "perspective",
+      "topic": "wellbeing",
+      "zh-Hant": {
+        "title": "鏡子擦一角",
+        "poem": "擦去一角霧，鏡子照出完整的人。",
+        "reflection": "最挫折的一部分也只是你今天的其中一面。",
+        "action": "寫下一件做得不順的事，再寫一件今天已經做到了的事。"
+      },
+      "en": {
+        "title": "Clear One Corner of the Mirror",
+        "poem": "Clear a corner of mist. A whole person comes into view.",
+        "reflection": "The hardest part of today is one part of your day.",
+        "action": "Write down one thing that went poorly and one thing you still managed to do."
+      }
+    },
+    {
+      "id": "slow-mile",
+      "mood": "perspective",
+      "topic": "wellbeing",
+      "zh-Hant": {
+        "title": "慢走也過橋",
+        "poem": "腳步慢了些，橋還是一段段過。",
+        "reflection": "當精力不同，可以用適合今天的速度判斷進展。",
+        "action": "把原本想做的一件事縮短一半，替今天訂一個可行版本。"
+      },
+      "en": {
+        "title": "A Slower Crossing",
+        "poem": "The steps are slower. The bridge still passes beneath them.",
+        "reflection": "Use a pace that suits the energy you have today.",
+        "action": "Choose one task and make a smaller version that feels doable today."
+      }
+    },
+    {
+      "id": "room-temperature",
+      "mood": "perspective",
+      "topic": "wellbeing",
+      "zh-Hant": {
+        "title": "房間的溫度",
+        "poem": "窗開半寸，房間就換了些空氣。",
+        "reflection": "有些不舒服與情境有關。改一個小條件，看看感受有何不同。",
+        "action": "選一個可以調整的環境小細節，例如燈光、座位或音量。"
+      },
+      "en": {
+        "title": "The Room Changes",
+        "poem": "Open the window a crack and the air in the room changes.",
+        "reflection": "Some discomfort depends on context. Try changing one small condition and notice what happens.",
+        "action": "Adjust one detail nearby, such as the lighting, seat, or volume."
       }
     }
   ]

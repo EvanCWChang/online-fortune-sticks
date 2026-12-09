@@ -22,8 +22,8 @@
   const seen=new Set(Array.isArray(storedDeck?.seen) ? storedDeck.seen : []);
   let last=storedDeck?.last;
 
-  function nextSlip(cards, mood) {
-    const pool=cards.filter(card=>mood==='any' || card.mood===mood);
+  function nextSlip(cards, mood, topic) {
+    const pool=cards.filter(card=>(mood==='any' || card.mood===mood) && (topic==='all' || card.topic===topic));
     let available=pool.filter(card=>!seen.has(card.id));
     if (!available.length) {
       for (const card of pool) seen.delete(card.id);

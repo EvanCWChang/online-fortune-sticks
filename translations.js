@@ -27,7 +27,7 @@ const zh={
  support:'你不用一個人承受這些感受。請現在找一位信任的人陪你。如果你可能立刻傷害自己，請聯絡當地緊急服務，或請身邊的人陪你到急診。',
  medication:'你提到了用藥的疑問。請先向開藥的醫師或藥師確認，再決定如何調整。',
  copied:'已複製。貼到你常用的 AI 即可解籤。',manual:'請手動複製下方提示詞。',
- topics:zhTopics,days,
+ topics:{all:"不限主題",...zhTopics},days,
  daily:([color,direction,action])=>'今日開運｜'+color+'・'+direction+'・宜'+action+'・忌把行程塞滿',
  prompt:(topic,question,name,poem)=>['請用繁體中文，根據以下原創籤詩和我的心事，提供一段溫和、具體的反思及一個小行動。把籤詩當作反思素材，避免預測結果或替我做決定。','主題：'+topic,'問題：'+(question||'我想探索這個主題，沒有特定問題。'),'籤名：'+name,poem].join('\n')
 };
@@ -49,7 +49,7 @@ const en={
  support:'You don’t have to face this alone. Reach out to someone you trust and ask them to stay with you. If you might hurt yourself soon, contact local emergency services or ask someone to take you to an emergency department.',
  medication:'You mentioned changing your medication. Check with your prescriber or pharmacist before making a change.',
  copied:'Copied. Paste the prompt into the AI service you use.',manual:'Copy the prompt below manually.',
- topics:{general:'General guidance',love:'Love',work:'Work and study',people:'Relationships',finance:'Finances',wellbeing:'Wellbeing'},
+ topics:{all:'Any topic',general:'General guidance',love:'Love',work:'Work and study',people:'Relationships',finance:'Finances',wellbeing:'Wellbeing'},
  days:[
   ['Mist blue','East','clear a corner of your desk'],['Tea green','South','write down one thing you finished today'],
   ['Apricot','West','find a quiet spot and stretch'],['Lilac','North','split one task into two steps'],
